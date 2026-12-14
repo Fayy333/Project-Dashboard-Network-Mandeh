@@ -2229,7 +2229,10 @@ const DEFAULT_LETTER_VARIABLES = [
     ['NOMOR_SURAT', 'Nomor surat'], ['TANGGAL', 'Tanggal surat'], ['TUJUAN', 'Tujuan surat'],
     ['PERIHAL', 'Perihal surat'], ['WALI_NAGARI', 'Nama wali nagari'], ['AVG_RSRP', 'Rata-rata RSRP'],
     ['AVG_DL', 'Rata-rata download'], ['WEAK_COUNT', 'Jumlah titik lemah'], ['WEAK_PCT', 'Persentase titik lemah'],
-    ['TOTAL_SAMPEL', 'Total sampel'], ['DAFTAR_BLANKSPOT', 'Daftar blankspot']
+    ['TOTAL_SAMPEL', 'Total sampel'], ['DAFTAR_BLANKSPOT', 'Daftar blankspot'],
+    ['JENIS_SURAT', 'Jenis surat'], ['NAMA_PEMOHON', 'Nama pemohon'], ['NIK', 'NIK pemohon'],
+    ['TEMPAT_TGL_LAHIR', 'Tempat tanggal lahir'], ['PEKERJAAN', 'Pekerjaan'], ['ALAMAT', 'Alamat'],
+    ['KETERANGAN', 'Keterangan surat']
 ];
 
 function readLetterJson(key, fallback) {
@@ -2564,8 +2567,24 @@ function toggleLetterEditable() {
 document.addEventListener('DOMContentLoaded', () => {
     updateLetterTemplateUI();
     renderLetterCustomVariables();
+    updateLetterTypeUI();
 });
 // ============================================================
+function getLetterApplicantData() {
+    const value = (id) => ((document.getElementById(id) || {}).value || '').trim();
+    const safe = (text) => text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])).replace(/\r?\n/g, '<br>');
+    return { name: safe(value('letterApplicantName') || 'Nama pemohon'), nik: safe(value('letterApplicantNik') || '-'), birth: safe(value('letterApplicantBirth') || '-'), job: safe(value('letterApplicantJob') || '-'), address: safe(value('letterApplicantAddress') || '-'), detail: safe(value('letterApplicantDetail') || '') };
+}
+
+function updateLetterTypeUI() {
+    const type = (document.getElementById('letterType') || {}).value || 'rekomendasi';
+    const fields = document.getElementById('letterApplicantFields');
+    const title = document.querySelector('#tab-report-letter h2');
+    const isCitizenLetter = type === 'domisili' || type === 'usaha';
+    if (fields) fields.classList.toggle('hidden', !isCitizenLetter);
+    if (title) title.textContent = type === 'domisili' ? 'Generator Surat Keterangan Domisili' : type === 'usaha' ? 'Generator Surat Keterangan Usaha' : 'Generator Surat Rekomendasi Resmi ke Diskominfo / Operator';
+}
+
 function generateLetter() {
     const waliName = (document.getElementById('letterHeadName') || {}).value || 'Wali Nagari';
     const targetEl = document.getElementById('letterTarget');
@@ -2576,6 +2595,9 @@ function generateLetter() {
     const targetFull = targetEl.options[targetEl.selectedIndex].text;
     const subject = subjectEl.value;
     const subjectFull = subjectEl.options[subjectEl.selectedIndex].text;
+    const letterType = (document.getElementById('letterType') || {}).value || 'rekomendasi';
+    const applicant = getLetterApplicantData();
+    const typeLabel = letterType === 'domisili' ? 'Surat Keterangan Domisili' : letterType === 'usaha' ? 'Surat Keterangan Usaha' : 'Surat Rekomendasi Jaringan';
 
     const now = new Date();
     const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2594,7 +2616,9 @@ function generateLetter() {
     const savedKop = getSavedLetterKop();
 
     if (savedTpl && savedTpl.html) {
-        let subjectTextTpl = subject === 'blankspot'
+        let subjectTextTpl = letterType !== 'rekomendasi'
+            ? typeLabel
+            : subject === 'blankspot'
             ? 'Permohonan Penanganan Wilayah Blank Spot Jaringan Seluler di Kawasan Wisata Mandeh dan Nagari Sei Nyalo Mudiak Aia'
             : (subjectFull + ' di Kawasan Wisata Mandeh dan Nagari Sei Nyalo Mudiak Aia');
         const hasPlaceholders = /\{\{[A-Z0-9_]+\}\}/i.test(savedTpl.html);
@@ -2610,6 +2634,13 @@ function generateLetter() {
             WEAK_PCT: `${weakPct}`,
             TOTAL_SAMPEL: `${data.length}`,
             DAFTAR_BLANKSPOT: blankspotHtmlList,
+            JENIS_SURAT: typeLabel,
+            NAMA_PEMOHON: applicant.name,
+            NIK: applicant.nik,
+            TEMPAT_TGL_LAHIR: applicant.birth,
+            PEKERJAAN: applicant.job,
+            ALAMAT: applicant.address,
+            KETERANGAN: applicant.detail,
             ...getLetterVariableValues()
         };
 
@@ -2662,7 +2693,21 @@ function generateLetter() {
     let subjectText = '';
     let bodyText = '';
 
-    if (subject === 'blankspot') {
+    if (letterType === 'domisili' || letterType === 'usaha') {
+        subjectText = typeLabel.toUpperCase();
+        const detail = applicant.detail || (letterType === 'domisili'
+            ? 'benar berdomisili di wilayah Nagari Mandeh, Kecamatan Koto XI Tarusan, Kabupaten Pesisir Selatan.'
+            : 'benar memiliki usaha yang berlokasi di wilayah Nagari Mandeh, Kecamatan Koto XI Tarusan, Kabupaten Pesisir Selatan.');
+        bodyText = `Yang bertanda tangan di bawah ini menerangkan bahwa:<br><br>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+                <tr><td style="width:150px;">Nama</td><td style="width:15px;">:</td><td><strong>${applicant.name}</strong></td></tr>
+                <tr><td>NIK</td><td>:</td><td>${applicant.nik}</td></tr>
+                <tr><td>Tempat, tanggal lahir</td><td>:</td><td>${applicant.birth}</td></tr>
+                <tr><td>Pekerjaan</td><td>:</td><td>${applicant.job}</td></tr>
+                <tr><td>Alamat</td><td>:</td><td>${applicant.address}</td></tr>
+            </table>
+            ${detail}<br><br>Demikian surat keterangan ini dibuat untuk dapat dipergunakan sebagaimana mestinya.`;
+    } else if (subject === 'blankspot') {
         subjectText = 'Permohonan Penanganan Wilayah Blank Spot Jaringan Seluler di Kawasan Wisata Mandeh dan Nagari Sei Nyalo Mudiak Aia';
         bodyText = `Berdasarkan hasil survei dan pengukuran lapangan yang dilaksanakan oleh Tim Kuliah Kerja Nyata - Pembelajaran Pemberdayaan Masyarakat (KKN-PPM) Universitas Gadjah Mada Sub-unit Nagari Sei Nyalo &amp; Mandeh, Kecamatan Koto XI Tarusan, telah ditemukan <strong>${weak.length} titik lokasi</strong> yang terindikasi sebagai wilayah blank spot dengan kualitas sinyal sangat lemah (RSRP &lt; -100 dBm).
 
@@ -2731,7 +2776,7 @@ Data pengukuran menunjukkan rata-rata kualitas sinyal RSRP <strong>${avgRsrp} dB
             <div style="font-size: 10.5pt; text-align: justify; margin-bottom: 12px; line-height: 1.5;">${bodyText}</div>
 
             <!-- Penutup -->
-            <div style="font-size: 10.5pt; text-align: justify; margin-bottom: 12px; line-height: 1.5;">
+            ${letterType === 'rekomendasi' ? `<div style="font-size: 10.5pt; text-align: justify; margin-bottom: 12px; line-height: 1.5;">
                 Sehubungan dengan hal tersebut di atas, kami sangat mengharapkan perhatian dan tindak lanjut dari Bapak/Ibu untuk segera melakukan evaluasi dan intervensi terhadap kondisi infrastruktur jaringan telekomunikasi di kawasan ini, demi mendukung:
                 <ol style="margin-top: 6px; margin-bottom: 6px; padding-left: 22px;">
                     <li style="margin-bottom: 4px;">Pengembangan ekonomi digital UMKM dan wisata bahari Kawasan Mandeh;</li>
@@ -2739,8 +2784,7 @@ Data pengukuran menunjukkan rata-rata kualitas sinyal RSRP <strong>${avgRsrp} dB
                     <li style="margin-bottom: 4px;">Pemerataan akses internet yang merupakan hak konstitusional warga negara.</li>
                 </ol>
             </div>
-
-            <div style="font-size: 10.5pt; text-align: justify; margin-bottom: 8px;">Demikian surat permohonan dan rekomendasi ini kami sampaikan. Atas perhatian dan kerja sama yang baik, kami ucapkan terima kasih.</div>
+            <div style="font-size: 10.5pt; text-align: justify; margin-bottom: 8px;">Demikian surat permohonan dan rekomendasi ini kami sampaikan. Atas perhatian dan kerja sama yang baik, kami ucapkan terima kasih.</div>` : ''}
             <div style="font-size: 10.5pt; margin-bottom: 18px;">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</div>
 
             <!-- Tanda Tangan -->
@@ -2784,7 +2828,7 @@ Data pengukuran menunjukkan rata-rata kualitas sinyal RSRP <strong>${avgRsrp} dB
         // Scroll otomatis ke pratinjau surat
         preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    if (typeof showToast === 'function') showToast('Surat Rekomendasi berhasil ditampilkan! Silakan pilih Unduh Word atau PDF.');
+    if (typeof showToast === 'function') showToast(`${typeLabel} berhasil ditampilkan! Silakan pilih Unduh Word atau PDF.`);
 }
 
 
