@@ -1,31 +1,42 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitoring Jaringan Internet - KKN-PPM UGM Mandeh & Sei Nyalo</title>
+    <title>Monitoring Jaringan Mandeh — Kepulauan Mandeh, Pesisir Selatan</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Google Fonts: Newsreader (Editorial Italic Accent) + Fira Sans & Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
 
     <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Leaflet CSS & JS -->
+    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <!-- Chart.js 4 -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <!-- html2pdf.js for Client-side Direct PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Mammoth.js for Client-side .docx Template Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
+    <!-- GSAP + ScrollTrigger, Lenis Smooth Scroll, & Motion -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+    <!-- Leaflet JS (dimuat terakhir agar global L tidak tertimpa library lain) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <!-- External Custom CSS -->
     <link rel="stylesheet" href="style.css">
@@ -36,8 +47,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Fira Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace'],
                     },
                     colors: {
                         mandeh: {
@@ -67,47 +78,20 @@
     </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-teal-500 selection:text-white">
+<body class="mandeh-dark text-slate-100 font-sans min-h-screen flex flex-col selection:bg-cyan-400 selection:text-slate-950">
 
-    <!-- Top Accent Bar -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-teal-500 via-cyan-500 to-ocean-600 shadow-sm"></div>
+    <a href="#dashboard-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[4000] focus:rounded-full focus:bg-cyan-300 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950 focus:shadow-2xl">
+        Lewati ke konten dashboard
+    </a>
 
-    <!-- Header Navigation -->
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-4">
-
-            <!-- Branding -->
-            <div class="flex items-center gap-3.5 w-full lg:w-auto" style="backdrop-filter:none; filter:none;">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-600 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-teal-500/20 shrink-0">
-                    <i class="fa-solid fa-tower-broadcast text-xl animate-pulse"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
-                            Monitoring Jaringan Mandeh & Sei Nyalo
-                        </h1>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
-                            KKN-PPM UGM
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5 font-medium">
-                        <span>Pesisir Selatan, Sumatera Barat</span>
-                        <span>•</span>
-                        <span class="text-teal-700 font-semibold">Sub-unit Nagari Sei Nyalo & Mandeh</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Main Menu -->
-            <div id="mainMenuOverlay" onclick="closeMainMenu()" class="fixed inset-0 bg-transparent z-[1400] hidden transition-opacity"></div>
-            <div id="mainMenuContainer" class="fixed z-[1700] no-print">
-                <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="handleCSVImport(event)">
-
-                <div class="relative">
-                    <button id="mainMenuButton" onclick="toggleMainMenu()" class="relative w-11 h-11 flex items-center justify-center bg-white/95 hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-full shadow-md transition" title="Buka menu navigasi utama"
-                        aria-label="Menu navigasi utama">
-                        <i class="fa-solid fa-ellipsis-vertical text-base"></i>
-                    </button>
+    <!-- Slide-out Main Menu Container (Fixed top-right) -->
+    <div id="mainMenuOverlay" onclick="closeMainMenu()" class="fixed inset-0 bg-transparent z-[1400] hidden transition-opacity"></div>
+    <div id="mainMenuContainer" class="fixed z-[1700] no-print">
+        <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="handleCSVImport(event)">
+        <div class="relative">
+            <button id="mainMenuButton" onclick="toggleMainMenu()" class="cursor-pointer relative w-10 h-10 flex items-center justify-center bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/20 rounded-full shadow-md transition" title="Buka menu navigasi utama" aria-label="Menu navigasi utama">
+                <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
+            </button>
 
                     <div id="mainMenuDropdown" class="fixed top-0 right-0 h-full w-80 max-w-[92vw] bg-white shadow-2xl z-[1600] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col invisible pointer-events-none">
                         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-teal-600 to-teal-700">
@@ -179,27 +163,177 @@
                     </div>
                 </div>
             </div>
-        </div>
-        </div>
-    </header>
-
-    <!-- Quick Actions Bar -->
-    <div class="bg-white border-b border-slate-200 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center gap-2 overflow-x-auto no-scrollbar">
-            <button onclick="openAddModal()" class="px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-plus-circle"></i> Input GPS
-            </button>
-            <button onclick="triggerCSVUpload()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium rounded-xl flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-file-arrow-up text-teal-600"></i> Import CSV
-            </button>
-            <button onclick="exportRawCSV()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium rounded-xl flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-file-csv text-cyan-600"></i> Ekspor CSV
-            </button>
-            <button onclick="downloadReportPDF()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium rounded-xl flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-file-pdf text-rose-600"></i> Unduh Laporan PDF
-            </button>
-        </div>
     </div>
+
+    <!-- =================================================================== -->
+    <!-- HERO SECTION + OVERLAY NAV (DARK ATMOSPHERIC REFERENCE STYLE)       -->
+    <!-- =================================================================== -->
+    <section aria-label="Beranda Monitoring Jaringan Mandeh" class="mandeh-dark-hero no-print">
+        <img id="mandehHeroImage" src="assets/images/mandeh-lagoon-islands.jpg" alt="Panorama Kepulauan Mandeh" class="mandeh-dark-hero-img">
+        <div class="mandeh-dark-hero-scrim"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between min-h-[540px]">
+            <!-- Top Overlay Nav Bar (Like Reference Header) -->
+            <header class="py-4 pr-12 border-b border-white/15 flex flex-wrap items-center justify-between gap-4" style="backdrop-filter:none; filter:none;">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 border border-cyan-300/35 flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 22.5C7.5 20.5 10.5 24 14 22C17.5 20 20.5 23.5 24 21.5C25.8 20.5 27 20.8 28 21.5" stroke="#67E8F9" stroke-width="1.75" stroke-linecap="round"/>
+                            <path d="M16 10V20.5" stroke="#F8FAFC" stroke-width="1.75" stroke-linecap="round"/>
+                            <path d="M12.5 19.5L16 14.5L19.5 19.5" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 12.5C9.7 11.2 9.7 8.8 11 7.5M21 12.5C22.3 11.2 22.3 8.8 21 7.5" stroke="#67E8F9" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="16" cy="9" r="2" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-white">Monitoring Jaringan Mandeh</h1>
+                        <p class="text-[10px] tracking-[0.14em] uppercase text-cyan-300/90 font-mono">Kepulauan Mandeh · Pesisir Selatan</p>
+                    </div>
+                </div>
+
+                <!-- Inline Uppercase Nav Links -->
+                <nav aria-label="Navigasi Modul Dashboard" class="flex items-center gap-4 overflow-x-auto no-scrollbar py-1">
+                    <button onclick="switchTab('map')" data-inline-tab="map" class="inline-tab-btn inline-tab-active pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Peta &amp; BTS</button>
+                    <button onclick="switchTab('overview')" data-inline-tab="overview" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Ringkasan KPI</button>
+                    <button onclick="switchTab('analytics')" data-inline-tab="analytics" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Grafik</button>
+                    <button onclick="switchTab('crud')" data-inline-tab="crud" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Data Log</button>
+                    <button onclick="switchTab('report')" data-inline-tab="report" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Laporan</button>
+                    <button onclick="switchTab('earth')" data-inline-tab="earth" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Earth 3D</button>
+                    <button onclick="switchTab('recommender')" data-inline-tab="recommender" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Rekomendasi</button>
+                    <button onclick="switchTab('report-letter')" data-inline-tab="report-letter" class="inline-tab-btn pb-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 hover:text-cyan-300 shrink-0">Surat</button>
+                </nav>
+
+                <!-- Quick Actions -->
+                <div class="flex items-center gap-2 text-[11px]">
+                    <button onclick="openAddModal()" class="cursor-pointer px-3 py-1.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-300/35 font-semibold tracking-wider uppercase transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-plus text-[10px]"></i> Input GPS
+                    </button>
+                    <button onclick="openFilterPanel()" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition shrink-0" title="Filter Parameter">
+                        <i class="fa-solid fa-sliders text-xs"></i>
+                    </button>
+                    <button onclick="triggerCSVUpload()" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition shrink-0" title="Import CSV">
+                        <i class="fa-solid fa-file-arrow-up text-xs"></i>
+                    </button>
+                    <button onclick="exportRawCSV()" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition shrink-0" title="Ekspor CSV">
+                        <i class="fa-solid fa-file-csv text-xs"></i>
+                    </button>
+                    <button onclick="downloadReportPDF()" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition shrink-0" title="Unduh Laporan PDF">
+                        <i class="fa-solid fa-file-pdf text-xs"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Center Hero Content + Right Vertical Index (01 02 03 04) -->
+            <div class="py-12 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                <div class="max-w-xl space-y-4">
+                    <p id="mandehHeroCaption" class="text-[11px] font-mono tracking-[0.22em] uppercase text-slate-300">
+                        01 · Gugusan Pulau &amp; Laguna Biru Mandeh
+                    </p>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-[0.04em] uppercase mandeh-cyan-headline leading-[1.08]">
+                        MONITORING<br>JARINGAN MANDEH
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-md">
+                        Pemantauan real-time geospasial kualitas jaringan seluler 4G LTE (RSRP, RSRQ, SINR, &amp; Throughput), pemetaan menara BTS, serta identifikasi blankspot di kawasan wisata Kepulauan Mandeh.
+                    </p>
+                </div>
+
+                <!-- Vertical Numbered Scene Selector (01..04) like Reference -->
+                <div class="flex md:flex-col items-center md:items-end gap-3 font-mono text-xs select-none">
+                    <button type="button" onclick="setMandehHero('assets/images/mandeh-lagoon-islands.jpg', '01 · Gugusan Pulau & Laguna Biru Mandeh', this)" class="hero-thumb-btn cursor-pointer text-white font-bold text-sm tracking-widest transition">01</button>
+                    <button type="button" onclick="setMandehHero('assets/images/mandeh-sunset-road.jpg', '02 · Senja Teluk & Jalan Pesisir Mandeh', this)" class="hero-thumb-btn cursor-pointer text-white/40 hover:text-white/80 tracking-widest transition">02</button>
+                    <button type="button" onclick="setMandehHero('assets/images/mandeh-pulau-setan.jpg', '03 · Pulau Setan & Dermaga Wisata Mandeh', this)" class="hero-thumb-btn cursor-pointer text-white/40 hover:text-white/80 tracking-widest transition">03</button>
+                    <button type="button" onclick="setMandehHero('assets/images/mandeh-coastal-bay.jpg', '04 · Perbukitan & Jalan Pesisir Utara Mandeh', this)" class="hero-thumb-btn cursor-pointer text-white/40 hover:text-white/80 tracking-widest transition">04</button>
+                    <button id="mandehHeroPause" type="button" onclick="toggleMandehBgAutoplay()" class="hero-pause-btn cursor-pointer mt-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-black/20 text-white/80 transition hover:border-cyan-300 hover:bg-cyan-300/15 hover:text-cyan-200" aria-label="Jeda rotasi visual" aria-pressed="false" title="Jeda rotasi visual">
+                        <i class="fa-solid fa-pause text-[10px]" aria-hidden="true"></i>
+                        <span class="sr-only">Jeda rotasi visual</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom 3-Column Feature Strip (Like Reference Hero Bottom) -->
+            <div class="pb-8 pt-6 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div class="space-y-1.5">
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white font-mono">17,60 km</strong> lintasan drive test dengan <strong class="text-white font-mono">1.316 sampel</strong> G-NetTrack Pro sepanjang koridor Mandeh – Sungai Nyalo.</p>
+                        <button type="button" onclick="focusMandehSector(null, null, null, true)" class="cursor-pointer text-[10px] font-bold tracking-[0.16em] uppercase text-white hover:text-cyan-300 transition inline-flex items-center gap-1.5">
+                            Lihat Peta <span class="text-cyan-300">&raquo;</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                    <div class="space-y-1.5">
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white font-mono">4 Site BTS</strong> terpetakan lengkap dengan radius jangkauan, RSRP rata-rata, dan profil throughput 4G LTE.</p>
+                        <button type="button" onclick="switchTab('overview')" class="cursor-pointer text-[10px] font-bold tracking-[0.16em] uppercase text-white hover:text-cyan-300 transition inline-flex items-center gap-1.5">
+                            Ringkasan KPI <span class="text-cyan-300">&raquo;</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <div class="space-y-1.5">
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white font-mono">1,18 km</strong> zona blankspot Sungai Nyalo siap diproses menjadi Surat Rekomendasi resmi format Nagari Mandeh.</p>
+                        <button type="button" onclick="switchTab('report-letter')" class="cursor-pointer text-[10px] font-bold tracking-[0.16em] uppercase text-white hover:text-cyan-300 transition inline-flex items-center gap-1.5">
+                            Generator Surat <span class="text-cyan-300">&raquo;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: SEKTOR KEPULAUAN MANDEH (4 PORTRAIT CARDS — REFERENCE)   -->
+    <!-- =================================================================== -->
+    <section aria-label="Sektor Pemantauan Kepulauan Mandeh" class="py-12 bg-[#06090D] no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="text-center space-y-1.5">
+                <h3 class="text-lg sm:text-xl font-bold tracking-[0.14em] uppercase mandeh-cyan-headline">
+                    Sektor Kepulauan Mandeh
+                </h3>
+                <p class="text-xs text-slate-400">Pilih sektor kawasan untuk memfokuskan peta sinyal dan analisis menara BTS</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <button type="button" onclick="focusMandehSector(-1.194224, 100.424593, 15)" class="mandeh-portrait-card h-72 sm:h-80 rounded-sm text-center flex flex-col justify-end p-5">
+                    <img src="assets/images/mandeh-sunset-road.jpg" alt="Pusat Kawasan Mandeh" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="mandeh-portrait-scrim absolute inset-0"></div>
+                    <div class="relative z-10 space-y-1">
+                        <h4 class="text-xs font-bold tracking-[0.14em] uppercase text-white">Sektor 1 · Pusat Mandeh</h4>
+                        <p class="text-[11px] text-slate-300 font-mono">-82,4 dBm · eNB 664304</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="focusMandehSector(null, null, null, true)" class="mandeh-portrait-card is-featured h-72 sm:h-80 rounded-sm text-center flex flex-col justify-end p-5">
+                    <img src="assets/images/mandeh-lagoon-islands.jpg" alt="Gugusan Pulau Mandeh" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="mandeh-portrait-scrim absolute inset-0"></div>
+                    <div class="relative z-10 space-y-1">
+                        <h4 class="text-xs font-bold tracking-[0.14em] uppercase text-white">Sektor 2 · Gugusan Pulau</h4>
+                        <p class="text-[11px] text-cyan-300 font-mono">17,6 km · 1.316 Sampel</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="focusMandehSector(-1.179257, 100.393094, 15)" class="mandeh-portrait-card h-72 sm:h-80 rounded-sm text-center flex flex-col justify-end p-5">
+                    <img src="assets/images/mandeh-pulau-setan.jpg" alt="Pulau Setan & Pinang Nyalo" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="mandeh-portrait-scrim absolute inset-0"></div>
+                    <div class="relative z-10 space-y-1">
+                        <h4 class="text-xs font-bold tracking-[0.14em] uppercase text-white">Sektor 3 · Pulau Setan</h4>
+                        <p class="text-[11px] text-amber-300 font-mono">-96,5 dBm · Terhalang Bukit</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="focusMandehSector(-1.146421, 100.385473, 15)" class="mandeh-portrait-card h-72 sm:h-80 rounded-sm text-center flex flex-col justify-end p-5">
+                    <img src="assets/images/mandeh-coastal-bay.jpg" alt="Pesisir & Sungai Nyalo" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="mandeh-portrait-scrim absolute inset-0"></div>
+                    <div class="relative z-10 space-y-1">
+                        <h4 class="text-xs font-bold tracking-[0.14em] uppercase text-white">Sektor 4 · Sungai Nyalo</h4>
+                        <p class="text-[11px] text-rose-300 font-mono">1,18 km · Zona Blankspot</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
 
     <!-- ================================================================ -->
     <!-- FILTER PANEL (Hamburger Slide-In dari kanan)                    -->
@@ -279,8 +413,8 @@
     </div>
 
 
-    <!-- Main Container -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Main Container (Interactive Telemetry Workspace) -->
+    <main id="dashboard-main" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
 
         <!-- =================================================================== -->
@@ -292,13 +426,14 @@
                 <div class="px-5 py-4 border-b border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-map-location-dot text-teal-600"></i> Peta Interaktif Geospasial Sinyal Mandeh & Nagari Sei Nyalo
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                                Peta Drive Test Sinyal Telkomsel 4G LTE (Mandeh &ndash; Sungai Nyalo)
                             </h2>
                         </div>
                         <p class="text-xs text-slate-500">
-                            Peta persebaran sinyal, visualisasi <strong class="text-red-600">Tower Merah Putih & BTS</strong> dengan radius jangkauan, dan direct link <strong class="text-blue-600">Google Earth 3D</strong>.
+                            Lintasan nyata <strong class="text-teal-700">17,60 km (1.316 sampel G-NetTrack Pro)</strong>, posisi <strong class="text-red-600">Site BTS &amp; Blankspot</strong>, serta link <strong class="text-blue-600">Google Earth 3D</strong>.
                         </p>
                     </div>
 
@@ -327,21 +462,23 @@
 
                 <!-- Focus Chips -->
                 <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto text-xs no-print">
-                    <span class="text-slate-500 font-semibold shrink-0 text-[11px]"><i class="fa-solid fa-crosshairs text-teal-600 mr-1"></i>Fokus Menara & Wilayah:</span>
-                    <button onclick="focusToBts('bts-merah-putih')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg shrink-0 border border-red-200 font-semibold transition">
-                        🗼 Tower Merah Putih (4.2 km)
+                    <span class="text-slate-600 font-semibold shrink-0 text-[11px] flex items-center gap-1.5"><i class="fa-solid fa-crosshairs text-teal-600"></i>Fokus Site &amp; Segmen:</span>
+                    <button onclick="focusToBts('bts-pusat-mandeh')" class="cursor-pointer px-2.5 py-1 bg-teal-50/90 hover:bg-teal-100 text-teal-800 rounded-lg shrink-0 border border-teal-200 font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-tower-cell text-teal-600"></i> Site Utama Mandeh (eNB 664304)
                     </button>
-                    <button onclick="focusToBts('bts-sei-nyalo')" class="px-2.5 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded-lg shrink-0 border border-teal-200 font-semibold transition">
-                        🗼 Tower Sei Nyalo (2.0 km)
+                    <button onclick="focusToBts('bts-pinang-nyalo')" class="cursor-pointer px-2.5 py-1 bg-blue-50/90 hover:bg-blue-100 text-blue-800 rounded-lg shrink-0 border border-blue-200 font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-tower-broadcast text-blue-600"></i> BTS Pinang Nyalo (Terhalang Bukit)
                     </button>
-                    <button onclick="focusToBts('bts-cubadak')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg shrink-0 border border-blue-200 font-semibold transition">
-                        🗼 Tower Cubadak (1.6 km)
+                    <button onclick="focusToBts('zona-blankspot-nyalo')" class="cursor-pointer px-2.5 py-1 bg-rose-50/90 hover:bg-rose-100 text-rose-800 rounded-lg shrink-0 border border-rose-200 font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Blankspot Sungai Nyalo (1.18 km)
                     </button>
-                    <button onclick="flyToLocation(-1.1834, 100.4170, 13)" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 transition">🌐 Seluruh Mandeh</button>
-                    <button onclick="flyToLocation(-1.1895, 100.4285, 15)" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 transition">🏛️ Nagari Sei Nyalo</button>
-                    <button onclick="flyToLocation(-1.1712, 100.4195, 15)" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 transition">⛵ Nagari Mandeh</button>
-                    <button onclick="flyToLocation(-1.1834, 100.4121, 16)" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 transition">⛰️ Puncak Mandeh</button>
-                    <button onclick="flyToLocation(-1.2184, 100.3842, 14)" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 transition">🏝️ Pulau Cubadak</button>
+                    <button onclick="focusToBts('kandidat-site-baru')" class="cursor-pointer px-2.5 py-1 bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 rounded-lg shrink-0 border border-indigo-200 font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-compass text-indigo-600"></i> Rekomendasi Site Baru (LOS)
+                    </button>
+                    <button onclick="centerMapToAll()" class="cursor-pointer px-2.5 py-1 bg-white/80 hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 font-medium transition flex items-center gap-1.5"><i class="fa-solid fa-route text-slate-500"></i> Seluruh Rute 17.6 km</button>
+                    <button onclick="flyToLocation(-1.194224, 100.424593, 15)" class="cursor-pointer px-2.5 py-1 bg-white/80 hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 font-medium transition flex items-center gap-1.5"><i class="fa-solid fa-anchor text-teal-600"></i> Pusat Mandeh</button>
+                    <button onclick="flyToLocation(-1.179257, 100.393094, 15)" class="cursor-pointer px-2.5 py-1 bg-white/80 hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 font-medium transition flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-ocean-600"></i> Pinang Nyalo</button>
+                    <button onclick="flyToLocation(-1.146421, 100.385473, 15)" class="cursor-pointer px-2.5 py-1 bg-white/80 hover:bg-slate-100 text-slate-700 rounded-lg shrink-0 border border-slate-300 font-medium transition flex items-center gap-1.5"><i class="fa-solid fa-water text-cyan-600"></i> Sungai Nyalo</button>
                 </div>
 
                 <!-- Map Viewport -->
@@ -382,15 +519,15 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-tower-broadcast text-red-600"></i> Menara / Tower BTS & Radius Jangkauan Seluler
+                            <i class="fa-solid fa-tower-broadcast text-red-600"></i> Site BTS Telkomsel, Zona Blankspot &amp; Rekomendasi Site Baru
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">
-                            Pemetaan menara pemancar seluler (termasuk <strong>Tower Merah Putih Bukit Mandeh</strong>) dan estimasi radius jangkauan di kawasan teluk & kepulauan.
+                            Data site hasil identifikasi Drive Test G-NetTrack Pro &amp; analisis profil terrain DEMNAS/QGIS (8m) di Kawasan Wisata Mandeh.
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="focusToBts('bts-merah-putih')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs rounded-xl border border-red-200 transition flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-crosshairs"></i> Fokus Tower Merah Putih
+                        <button onclick="focusToBts('zona-blankspot-nyalo')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs rounded-xl border border-red-200 transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Fokus Blankspot Sungai Nyalo
                         </button>
                         <button onclick="toggleBtsTowers()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl border border-slate-300 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-layer-group text-slate-600"></i> Toggle Radius Peta
@@ -841,10 +978,7 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Operator Terpasang di Spot Ini</label>
                             <select id="qrOperatorSelect" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                                <option value="Telkomsel">Telkomsel</option>
-                                <option value="by.U">by.U</option>
-                                <option value="Indosat">Indosat Ooredoo</option>
-                                <option value="XL">XL Axiata</option>
+                                <option value="Telkomsel">Telkomsel (PLMN 510-10)</option>
                             </select>
                         </div>
                         <button onclick="generateQRCode()" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-sm">
@@ -908,7 +1042,83 @@
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-gear text-slate-600"></i> Pengaturan Dokumen</h3>
+                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-gear text-slate-600"></i> Pengaturan &amp; Template Surat</h3>
+
+                    <!-- Upload Template Surat Pihak Mandeh -->
+                    <div class="p-3.5 rounded-2xl border border-teal-200/80 bg-teal-50/60 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-teal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-arrow-up text-teal-600"></i> Template Surat Mandeh
+                            </span>
+                            <span id="letterTemplateStatus" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white text-slate-600 border border-slate-200 truncate max-w-[140px]">Template Bawaan</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            Unggah format surat resmi dari pihak Nagari Mandeh (<strong>.docx</strong>, <strong>.html</strong>, atau <strong>.txt</strong>). Gunakan variabel <code class="font-mono text-[10px] bg-white px-1 rounded">{{NOMOR_SURAT}}</code> dll. jika ingin terisi otomatis.
+                        </p>
+                        <input type="file" id="letterTemplateInput" accept=".docx,.html,.htm,.txt" class="hidden" onchange="handleLetterTemplateUpload(event)">
+                        <input type="file" id="letterKopInput" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLetterKopUpload(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1.5">
+                            <label class="sr-only" for="letterTemplateName">Nama template</label>
+                            <input type="text" id="letterTemplateName" placeholder="Nama template (contoh: Surat Blankspot)" class="w-full min-w-0 py-2 px-2.5 bg-white border border-teal-200 rounded-xl text-[11px] text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            <button type="button" onclick="saveCurrentLetterTemplate()" class="cursor-pointer py-2 px-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition flex items-center justify-center gap-1.5 text-[11px]">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <label class="sr-only" for="letterSavedTemplateSelect">Template tersimpan</label>
+                            <select id="letterSavedTemplateSelect" onchange="selectSavedLetterTemplate(this.value)" class="min-w-0 flex-1 py-2 px-2.5 bg-white border border-teal-200 rounded-xl text-[11px] text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                <option value="">Pilih template tersimpan</option>
+                            </select>
+                            <button type="button" onclick="deleteActiveLetterTemplate()" class="cursor-pointer w-9 h-9 shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl transition" title="Hapus template aktif" aria-label="Hapus template aktif">
+                                <i class="fa-solid fa-trash-can text-[11px]"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="document.getElementById('letterTemplateInput').click()" class="cursor-pointer flex-1 py-2 px-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl transition flex items-center justify-center gap-1.5 text-[11px]">
+                                <i class="fa-solid fa-upload"></i> Upload Template
+                            </button>
+                            <button type="button" onclick="document.getElementById('letterKopInput').click()" class="cursor-pointer py-2 px-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold rounded-xl transition flex items-center justify-center gap-1.5 text-[11px]" title="Opsional: Unggah gambar Kop Surat Nagari (PNG/JPG)">
+                                <i class="fa-solid fa-image text-ocean-600"></i> Kop Surat
+                            </button>
+                            <button type="button" id="btnResetLetterTemplate" onclick="resetLetterTemplate()" class="hidden cursor-pointer py-2 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold rounded-xl transition text-[11px]" title="Kembalikan ke template bawaan">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+
+                        <!-- Placeholder Variables Helper -->
+                        <details class="pt-1">
+                            <summary class="cursor-pointer text-[11px] font-semibold text-teal-800 hover:underline select-none">Variabel Otomatis ({{...}}) &amp; Contoh Template</summary>
+                            <div class="mt-2 space-y-2">
+                                <div id="letterVariableChips" class="flex flex-wrap gap-1">
+                                    <button type="button" onclick="copyLetterVar('{{NOMOR_SURAT}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{NOMOR_SURAT}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{TANGGAL}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{TANGGAL}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{TUJUAN}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{TUJUAN}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{PERIHAL}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{PERIHAL}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{WALI_NAGARI}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{WALI_NAGARI}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{AVG_RSRP}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{AVG_RSRP}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{AVG_DL}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{AVG_DL}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{WEAK_COUNT}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{WEAK_COUNT}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{WEAK_PCT}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{WEAK_PCT}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{TOTAL_SAMPEL}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{TOTAL_SAMPEL}}</button>
+                                    <button type="button" onclick="copyLetterVar('{{DAFTAR_BLANKSPOT}}')" class="cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{DAFTAR_BLANKSPOT}}</button>
+                                </div>
+                                <div class="pt-2 border-t border-teal-200/70 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div>
+                                            <p class="font-bold text-teal-900">Variabel custom</p>
+                                            <p class="text-[10px] text-slate-500">Tambahkan placeholder baru, lalu isi nilainya sebelum generate.</p>
+                                        </div>
+                                        <button type="button" onclick="addCustomLetterVariable()" class="cursor-pointer px-2 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-[10px] font-semibold transition"><i class="fa-solid fa-plus"></i> Tambah</button>
+                                    </div>
+                                    <div id="customLetterVariables" class="space-y-2"></div>
+                                </div>
+                                <button type="button" onclick="downloadSampleLetterTemplate()" class="cursor-pointer w-full py-1.5 px-2 bg-white hover:bg-slate-50 text-teal-800 border border-teal-200 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-download"></i> Unduh Contoh Template (.txt)
+                                </button>
+                            </div>
+                        </details>
+                    </div>
+
                     <div class="space-y-3 text-xs">
                         <div>
                             <label class="block font-semibold text-slate-700 mb-1">Nama Wali Nagari</label>
@@ -947,10 +1157,13 @@
                     <div class="p-4 border-b border-slate-100 flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-file-lines text-rose-600"></i> Preview Surat Rekomendasi</h3>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="downloadLetterWord()" class="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                            <button type="button" id="btnToggleLetterEdit" onclick="toggleLetterEditable()" class="cursor-pointer px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-pen-to-square text-slate-600"></i> <span id="textToggleLetterEdit">Edit Langsung</span>
+                            </button>
+                            <button onclick="downloadLetterWord()" class="cursor-pointer px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
                                 <i class="fa-solid fa-file-word text-blue-600"></i> Unduh Word (.doc)
                             </button>
-                            <button onclick="downloadLetterPDF()" class="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                            <button onclick="downloadLetterPDF()" class="cursor-pointer px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
                                 <i class="fa-solid fa-file-pdf text-rose-600"></i> Unduh PDF
                             </button>
                         </div>
@@ -967,20 +1180,70 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white text-slate-500 text-xs py-8 border-t border-slate-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-            <div class="space-y-1">
-                <p class="font-bold text-slate-800 flex items-center justify-center md:justify-start gap-2">
-                    <i class="fa-solid fa-graduation-cap text-teal-600"></i> Sistem Monitoring Jaringan Internet KKN-PPM UGM
+    <!-- =================================================================== -->
+    <!-- BOTTOM DISCOVERY SECTION (LIKE REFERENCE BOTTOM BAND) + FOOTER      -->
+    <!-- =================================================================== -->
+    <section aria-label="Eksplorasi Topografi Kepulauan Mandeh" class="mandeh-discovery-band mt-12 py-16 no-print">
+        <img src="assets/images/mandeh-coastal-bay.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-45">
+        <div class="mandeh-discovery-scrim"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5">
+                <h3 class="text-3xl sm:text-4xl font-extrabold tracking-[0.04em] uppercase mandeh-cyan-headline leading-[1.1]">
+                    EKSPLORASI<br>KEPULAUAN MANDEH<br>SECARA 3D
+                </h3>
+                <button type="button" onclick="switchTab('earth')" class="cursor-pointer inline-flex items-center gap-3 text-xs font-bold tracking-[0.16em] uppercase text-white hover:text-cyan-300 transition">
+                    <span class="w-10 h-10 rounded-full border border-white/60 flex items-center justify-center">
+                        <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                    </span>
+                    <span>Buka Hub Google Earth 3D</span>
+                </button>
+                <p class="text-xs text-slate-300/90 leading-relaxed max-w-md border-l-2 border-cyan-300/50 pl-4">
+                    “Kontur perbukitan pesisir dan gugusan pulau Mandeh menentukan jangkauan Line-of-Sight menara BTS menuju Nagari Sei Nyalo Mudiak Aia.”
                 </p>
-                <p class="text-slate-500">Sub-unit Nagari Sei Nyalo Mudiak Aia & Nagari Mandeh, Kecamatan Koto XI Tarusan, Kabupaten Pesisir Selatan, Sumatera Barat.</p>
             </div>
-            <div class="text-slate-500 flex items-center gap-4 text-xs font-medium">
-                <span><i class="fa-solid fa-wifi text-teal-600 mr-1"></i>Telekomunikasi Digital Nagari</span>
-                <span>•</span>
-                <span class="text-slate-700">Tim Saintek KKN Mandeh 2026</span>
+
+            <!-- Staggered 2x2 HD Mandeh Thumbnail Grid -->
+            <div class="grid grid-cols-2 gap-3.5">
+                <button type="button" onclick="focusMandehSector(-1.194224, 100.424593, 15)" class="cursor-pointer group relative h-32 sm:h-36 rounded-sm overflow-hidden border border-white/15 hover:border-white/70 transition">
+                    <img src="assets/images/mandeh-sunset-road.jpg" alt="Senja Mandeh" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full border border-white/80 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-crosshairs"></i></span>
+                    </div>
+                </button>
+                <button type="button" onclick="focusMandehSector(null, null, null, true)" class="cursor-pointer group relative h-32 sm:h-36 rounded-sm overflow-hidden border border-white/15 hover:border-white/70 transition sm:translate-y-4">
+                    <img src="assets/images/mandeh-lagoon-islands.jpg" alt="Laguna Mandeh" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full border border-white/80 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-route"></i></span>
+                    </div>
+                </button>
+                <button type="button" onclick="focusMandehSector(-1.179257, 100.393094, 15)" class="cursor-pointer group relative h-32 sm:h-36 rounded-sm overflow-hidden border border-white/15 hover:border-white/70 transition">
+                    <img src="assets/images/mandeh-pulau-setan.jpg" alt="Pulau Setan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full border border-white/80 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-anchor"></i></span>
+                    </div>
+                </button>
+                <button type="button" onclick="focusMandehSector(-1.146421, 100.385473, 15)" class="cursor-pointer group relative h-32 sm:h-36 rounded-sm overflow-hidden border border-white/15 hover:border-white/70 transition sm:translate-y-4">
+                    <img src="assets/images/mandeh-coastal-bay.jpg" alt="Pesisir Sungai Nyalo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full border border-white/80 flex items-center justify-center text-white text-xs"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                    </div>
+                </button>
             </div>
+        </div>
+    </section>
+
+    <!-- Minimal Dark Footer -->
+    <footer class="bg-[#06090D] border-t border-white/10 text-slate-400 text-xs py-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 text-center">
+            <div class="flex items-center gap-5 text-slate-400">
+                <button type="button" onclick="switchTab('map')" class="cursor-pointer hover:text-cyan-300 transition" title="Peta & BTS"><i class="fa-solid fa-map-location-dot"></i></button>
+                <button type="button" onclick="switchTab('overview')" class="cursor-pointer hover:text-cyan-300 transition" title="Ringkasan KPI"><i class="fa-solid fa-chart-pie"></i></button>
+                <button type="button" onclick="switchTab('report-letter')" class="cursor-pointer hover:text-cyan-300 transition" title="Generator Surat"><i class="fa-solid fa-file-signature"></i></button>
+                <button type="button" onclick="switchTab('earth')" class="cursor-pointer hover:text-cyan-300 transition" title="Google Earth 3D"><i class="fa-solid fa-earth-americas"></i></button>
+            </div>
+            <p class="text-[11px] tracking-wider uppercase text-slate-500">
+                Monitoring Jaringan Mandeh · Kepulauan Mandeh, Pesisir Selatan, Sumatera Barat
+            </p>
         </div>
     </footer>
 
@@ -1058,10 +1321,6 @@
                         <label class="block font-semibold text-slate-800 mb-1">Operator Seluler</label>
                         <select id="inputOperator" required class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
                             <option value="Telkomsel">Telkomsel</option>
-                            <option value="by.U">by.U</option>
-                            <option value="Indosat">Indosat Ooredoo</option>
-                            <option value="XL">XL Axiata</option>
-                            <option value="Smartfren">Smartfren</option>
                         </select>
                     </div>
                     <div>
@@ -1112,8 +1371,8 @@
                         <input type="number" id="inputUpload" required step="0.1" placeholder="9.8" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-800 mb-1">Latency (ms)</label>
-                        <input type="number" id="inputLatency" required step="1" placeholder="35" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
+                        <label class="block font-semibold text-slate-800 mb-1">Latency (ms, Opsional)</label>
+                        <input type="number" id="inputLatency" step="1" placeholder="Opsional" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
                     </div>
                 </div>
 
@@ -1152,10 +1411,6 @@
                         <label class="block font-semibold text-slate-800 mb-1">Operator Seluler</label>
                         <select id="editOperator" required class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none">
                             <option value="Telkomsel">Telkomsel</option>
-                            <option value="by.U">by.U</option>
-                            <option value="Indosat">Indosat Ooredoo</option>
-                            <option value="XL">XL Axiata</option>
-                            <option value="Smartfren">Smartfren</option>
                         </select>
                     </div>
                     <div>
@@ -1202,8 +1457,8 @@
                         <input type="number" id="editUpload" required step="0.1" placeholder="9.8" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-800 mb-1">Latency (ms)</label>
-                        <input type="number" id="editLatency" required step="1" placeholder="35" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
+                        <label class="block font-semibold text-slate-800 mb-1">Latency (ms, Opsional)</label>
+                        <input type="number" id="editLatency" step="1" placeholder="Opsional" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-mono">
                     </div>
                 </div>
 
@@ -1228,6 +1483,128 @@
 
     <!-- External Custom JavaScript -->
     <script src="app.js"></script>
+    <script>
+        // 4-Photo Main Page Background + Hero Banner Switcher
+        const MANDEH_BG_SCENES = [
+            { src: 'assets/images/mandeh-lagoon-islands.jpg', caption: '01 · Gugusan Pulau & Laguna Biru Mandeh' },
+            { src: 'assets/images/mandeh-sunset-road.jpg', caption: '02 · Senja Teluk & Jalan Pesisir Mandeh' },
+            { src: 'assets/images/mandeh-pulau-setan.jpg', caption: '03 · Pulau Setan & Dermaga Wisata Mandeh' },
+            { src: 'assets/images/mandeh-coastal-bay.jpg', caption: '04 · Perbukitan & Jalan Pesisir Utara Mandeh' }
+        ];
+        let mandehBgIndex = 0;
+        let mandehBgTimer = null;
+
+        function applyMandehScene(index) {
+            mandehBgIndex = ((index % MANDEH_BG_SCENES.length) + MANDEH_BG_SCENES.length) % MANDEH_BG_SCENES.length;
+            const scene = MANDEH_BG_SCENES[mandehBgIndex];
+
+            // Update full-page background slides
+            document.querySelectorAll('.mandeh-page-bg-slide').forEach((slide, i) => {
+                slide.classList.toggle('is-active', i === mandehBgIndex);
+            });
+
+            // Sync hero banner & thumbnails
+            const heroImg = document.getElementById('mandehHeroImage');
+            const heroCaption = document.getElementById('mandehHeroCaption');
+            if (heroImg && heroImg.getAttribute('src') !== scene.src) {
+                heroImg.style.opacity = '0.2';
+                setTimeout(() => {
+                    heroImg.src = scene.src;
+                    heroImg.style.opacity = '0.52';
+                }, 150);
+            }
+            if (heroCaption) heroCaption.textContent = scene.caption;
+
+            const thumbBtns = document.querySelectorAll('.hero-thumb-btn');
+            thumbBtns.forEach((b, i) => {
+                if (i === mandehBgIndex) {
+                    b.classList.remove('text-white/40');
+                    b.classList.add('text-white', 'font-bold', 'text-sm');
+                } else {
+                    b.classList.remove('text-white', 'font-bold', 'text-sm');
+                    b.classList.add('text-white/40');
+                }
+            });
+        }
+
+        function setMandehHero(imgSrc, caption, btnEl) {
+            const idx = MANDEH_BG_SCENES.findIndex(s => s.src === imgSrc);
+            applyMandehScene(idx >= 0 ? idx : 0);
+            startMandehBgAutoplay();
+        }
+
+        function startMandehBgAutoplay() {
+            if (mandehBgTimer) clearInterval(mandehBgTimer);
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!prefersReduced) {
+                mandehBgTimer = setInterval(() => {
+                    applyMandehScene(mandehBgIndex + 1);
+                }, 7000);
+            }
+        }
+
+        function toggleMandehBgAutoplay() {
+            const button = document.getElementById('mandehHeroPause');
+            const icon = button ? button.querySelector('i') : null;
+            if (mandehBgTimer) {
+                clearInterval(mandehBgTimer);
+                mandehBgTimer = null;
+                if (icon) {
+                    icon.classList.remove('fa-pause');
+                    icon.classList.add('fa-play');
+                }
+                if (button) {
+                    button.setAttribute('aria-label', 'Lanjutkan rotasi visual');
+                    button.setAttribute('title', 'Lanjutkan rotasi visual');
+                    button.setAttribute('aria-pressed', 'true');
+                }
+            } else {
+                startMandehBgAutoplay();
+                if (icon) {
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                }
+                if (button) {
+                    button.setAttribute('aria-label', 'Jeda rotasi visual');
+                    button.setAttribute('title', 'Jeda rotasi visual');
+                    button.setAttribute('aria-pressed', 'false');
+                }
+            }
+        }
+        startMandehBgAutoplay();
+
+        function focusMandehSector(lat, lng, zoom, fitAll) {
+            if (typeof switchTab === 'function') switchTab('map');
+            setTimeout(() => {
+                if (fitAll && typeof centerMapToAll === 'function') {
+                    centerMapToAll();
+                } else if (lat !== null && lng !== null && typeof flyToLocation === 'function') {
+                    flyToLocation(lat, lng, zoom || 15);
+                }
+                const mapCard = document.getElementById('mapCardContainer');
+                if (mapCard) mapCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        // Keep inline tab pills synchronized with switchTab()
+        (function syncInlineTabs() {
+            const origSwitchTab = window.switchTab;
+            if (typeof origSwitchTab === 'function') {
+                window.switchTab = function(tabId) {
+                    origSwitchTab(tabId);
+                    document.querySelectorAll('[data-inline-tab]').forEach(btn => {
+                        const isActive = btn.getAttribute('data-inline-tab') === tabId;
+                        btn.classList.toggle('inline-tab-active', isActive);
+                        if (!isActive) {
+                            btn.classList.add('text-white/75');
+                        } else {
+                            btn.classList.remove('text-white/75');
+                        }
+                    });
+                };
+            }
+        })();
+    </script>
 </body>
 
 </html>

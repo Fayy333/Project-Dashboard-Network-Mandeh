@@ -313,3 +313,417 @@ header * {
         animation: none !important;
     }
 }
+
+
+/* 7. GSAP Word Reveal, Motion Cards & Lenis Smooth Scroll */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.gsap-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: inherit;
+}
+
+.gsap-word {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+.motion-card-animated {
+    will-change: transform, opacity;
+}
+
+
+/* 8. Monitoring Jaringan Mandeh — Dark Obsidian & Ice-Cyan Editorial Style */
+
+:root {
+    --mandeh-bg: #06090d;
+    --mandeh-surface: #0d141c;
+    --mandeh-surface-2: #121c26;
+    --mandeh-cyan: #67e8f9;
+    --mandeh-teal: #2dd4bf;
+    --mandeh-border: rgba(255, 255, 255, 0.14);
+}
+
+body.mandeh-dark {
+    background-color: #06090d;
+    color: #f1f5f9;
+    position: relative;
+}
+
+/* Full-bleed atmospheric hero matching reference image */
+.mandeh-dark-hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #06090d;
+    min-height: 540px;
+}
+
+.mandeh-dark-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.52;
+    transition: opacity 0.45s ease;
+}
+
+.mandeh-dark-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(6, 9, 13, 0.72) 0%, rgba(6, 9, 13, 0.28) 42%, rgba(6, 9, 13, 0.88) 85%, #06090d 100%),
+        linear-gradient(90deg, rgba(6, 9, 13, 0.82) 0%, rgba(6, 9, 13, 0.35) 55%, rgba(6, 9, 13, 0.65) 100%);
+}
+
+.mandeh-cyan-headline {
+    color: #67e8f9;
+    text-shadow: 0 0 24px rgba(103, 232, 249, 0.16);
+}
+
+/* Vertical portrait tour-style sector cards */
+.mandeh-portrait-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #0d141c;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mandeh-portrait-card:hover,
+.mandeh-portrait-card.is-featured {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.85);
+}
+
+.mandeh-portrait-card img {
+    transition: transform 0.55s ease, opacity 0.35s ease;
+}
+
+.mandeh-portrait-card:hover img {
+    transform: scale(1.06);
+}
+
+.mandeh-portrait-scrim {
+    background: linear-gradient(180deg, rgba(6, 9, 13, 0.08) 0%, rgba(6, 9, 13, 0.42) 55%, rgba(6, 9, 13, 0.94) 100%);
+}
+
+/* Bottom atmospheric discovery band */
+.mandeh-discovery-band {
+    position: relative;
+    overflow: hidden;
+    background-color: #06090d;
+}
+
+.mandeh-discovery-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, #06090d 0%, rgba(6, 9, 13, 0.52) 24%, rgba(6, 9, 13, 0.56) 76%, #06090d 100%),
+        linear-gradient(90deg, rgba(6, 9, 13, 0.88) 0%, rgba(6, 9, 13, 0.45) 55%, rgba(6, 9, 13, 0.72) 100%);
+}
+
+/* Dark-mode adaptation for inner dashboard tabs (preserving printable letter paper & leaflet popups) */
+body.mandeh-dark main .bg-white:not(#printableOfficialLetter):not(.keep-light):not(.leaflet-popup-content-wrapper) {
+    background-color: #0d141c !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #e2e8f0;
+}
+
+body.mandeh-dark main .bg-slate-50:not(#printableOfficialLetter):not(.keep-light),
+body.mandeh-dark main .bg-slate-100:not(#printableOfficialLetter):not(.keep-light),
+body.mandeh-dark main .bg-slate-100\/60:not(#printableOfficialLetter) {
+    background-color: #121c26 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.mandeh-dark main .text-slate-900:not(#printableOfficialLetter *),
+body.mandeh-dark main .text-slate-800:not(#printableOfficialLetter *) {
+    color: #f8fafc !important;
+}
+
+body.mandeh-dark main .text-slate-700:not(#printableOfficialLetter *) {
+    color: #cbd5e1 !important;
+}
+
+body.mandeh-dark main .text-slate-600:not(#printableOfficialLetter *),
+body.mandeh-dark main .text-slate-500:not(#printableOfficialLetter *) {
+    color: #94a3b8 !important;
+}
+
+body.mandeh-dark main .border-slate-200:not(#printableOfficialLetter *),
+body.mandeh-dark main .border-slate-100:not(#printableOfficialLetter *),
+body.mandeh-dark main .border-slate-300:not(#printableOfficialLetter *) {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.mandeh-dark main input:not([type="checkbox"]):not([type="radio"]),
+body.mandeh-dark main select,
+body.mandeh-dark main textarea {
+    background-color: #090e14 !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+body.mandeh-dark #mapSignalLegend {
+    background-color: rgba(13, 20, 28, 0.92) !important;
+    border-color: rgba(103, 232, 249, 0.35) !important;
+    color: #f1f5f9 !important;
+}
+
+body.mandeh-dark #printableOfficialLetter,
+body.mandeh-dark #printableOfficialLetter * {
+    color: #000000;
+}
+
+.inline-tab-btn {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inline-tab-btn.inline-tab-active {
+    color: #67e8f9 !important;
+    border-bottom: 2px solid #67e8f9 !important;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mandeh-dark-hero-img,
+    .mandeh-portrait-card,
+    .mandeh-portrait-card img,
+    .inline-tab-btn {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* 9. Final interaction + responsive polish for the cinematic dashboard */
+html {
+    scroll-padding-top: 1.5rem;
+}
+
+body.mandeh-dark :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(6, 9, 13, 0.85);
+}
+
+body.mandeh-dark button,
+body.mandeh-dark a {
+    touch-action: manipulation;
+}
+
+.hero-pause-btn {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.hero-pause-btn[aria-pressed="true"] {
+    border-color: rgba(103, 232, 249, 0.72);
+    background: rgba(103, 232, 249, 0.16);
+    color: #a5f3fc;
+}
+
+body.mandeh-dark main {
+    background:
+        radial-gradient(circle at 8% 10%, rgba(20, 184, 166, 0.08), transparent 26rem),
+        linear-gradient(180deg, #06090d 0%, #080d13 100%);
+}
+
+body.mandeh-dark main .rounded-3xl,
+body.mandeh-dark main .rounded-2xl {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+body.mandeh-dark main .rounded-3xl:hover,
+body.mandeh-dark main .rounded-2xl:hover {
+    border-color: rgba(103, 232, 249, 0.28) !important;
+}
+
+@media (max-width: 900px) {
+    .mandeh-dark-hero header {
+        align-items: flex-start;
+    }
+
+    .mandeh-dark-hero header nav {
+        order: 3;
+        width: 100%;
+        padding-bottom: 0.25rem;
+    }
+
+    .mandeh-dark-hero header > div:last-child {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .mandeh-dark-hero {
+        min-height: 650px;
+    }
+
+    .mandeh-dark-hero header {
+        gap: 0.75rem;
+    }
+
+    .mandeh-dark-hero header > div:last-child button:not(:first-child) {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .mandeh-dark-hero .hero-pause-btn {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-pause-btn,
+    body.mandeh-dark main .rounded-3xl,
+    body.mandeh-dark main .rounded-2xl {
+        transition: none !important;
+    }
+}
+
+/* Main navigation drawer: match the dark dashboard shell while keeping the reference layout. */
+#mainMenuDropdown {
+    background: rgba(13, 20, 28, 0.34) !important;
+    color: #e2e8f0;
+    border-left: 1px solid rgba(103, 232, 249, 0.18);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+#mainMenuDropdown > .flex-grow {
+    background: rgba(13, 20, 28, 0.18);
+    padding: 1rem;
+}
+
+#mainMenuDropdown .tab-btn,
+#mainMenuDropdown > .flex-grow > .border-t button {
+    min-height: 48px;
+    background: rgba(18, 28, 38, 0.22) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+#mainMenuDropdown .tab-btn:hover,
+#mainMenuDropdown > .flex-grow > .border-t button:hover {
+    background: rgba(23, 38, 51, 0.48) !important;
+    color: #f8fafc !important;
+    border-color: rgba(103, 232, 249, 0.42) !important;
+    transform: translateX(2px);
+}
+
+#mainMenuDropdown .tab-btn.active-tab {
+    background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+    border-color: rgba(103, 232, 249, 0.6) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.2) !important;
+}
+
+#mainMenuDropdown .tab-btn i,
+#mainMenuDropdown > .flex-grow > .border-t button i {
+    width: 1.25rem;
+    text-align: center;
+    color: #67e8f9;
+}
+
+#mainMenuDropdown .tab-btn.active-tab i {
+    color: #ccfbf1;
+}
+
+#mainMenuDropdown > .flex-grow > .border-t {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+#mainMenuDropdown > .px-4.py-3 {
+    background: rgba(9, 14, 20, 0.26) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+#mainMenuDropdown > .px-4.py-3 button {
+    min-height: 44px;
+    background: #0d9488 !important;
+    color: #ffffff !important;
+}
+
+#mainMenuDropdown > div:first-child {
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.48), rgba(15, 118, 110, 0.24)) !important;
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.mandeh-dark-hero > div > header {
+    background: transparent !important;
+}
+
+.mandeh-dark-hero > div > header > div:last-child button:not(:first-child) {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+#mainMenuDropdown .bg-red-100 {
+    background: rgba(248, 113, 113, 0.16) !important;
+    color: #fda4af !important;
+    border-color: rgba(251, 113, 133, 0.36) !important;
+}
+
+#mainMenuDropdown #navLogCountBadge {
+    background: rgba(45, 212, 191, 0.16) !important;
+    color: #99f6e4 !important;
+}
+
+/* Keep the selected/hovered report row fully visible in dark mode. */
+#summaryTableBody tr.summary-report-row:hover {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+#summaryTableBody tr.summary-report-row:hover td {
+    color: #334155 !important;
+}
+
+#summaryTableBody tr.summary-report-row:hover td:first-child {
+    color: #0f172a !important;
+}
+
+#summaryTableBody tr.summary-report-row:hover td.text-teal-700 {
+    color: #0f766e !important;
+}
+
+#summaryTableBody tr.summary-report-row:hover td.text-rose-600 {
+    color: #e11d48 !important;
+}
+
+#summaryTableBody tr.summary-report-row:hover td span.text-slate-700 {
+    color: #334155 !important;
+}
+
+@media (max-width: 640px) {
+    #mainMenuDropdown {
+        width: min(22rem, 100vw) !important;
+        max-width: 100vw !important;
+    }
+
+    #mainMenuDropdown > .flex-grow {
+        padding: 0.875rem;
+    }
+}

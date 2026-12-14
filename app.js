@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ==========================================================================
  * APP.JS - Logika Dashboard Monitoring Jaringan KKN UGM Mandeh & Sei Nyalo
  * Fitur: 
@@ -9,91 +9,419 @@
  * ==========================================================================
  */
 
-// 1. DATASET PENGUKURAN SINYAL LAPANGAN
+// GENERATED FROM Telkomsel_2026.08.04_17.56.09.txt (G-NetTrack Pro Drive Test)
 const INITIAL_DEMO_DATA = [
-    { id: 1, timestamp: "2026-10-22 08:30", location: "Dermaga Tarusan / Nagari Mandeh", operator: "Telkomsel", lat: -1.168500, lng: 100.418200, rsrp: -86.0, rsrq: -8.5, sinr: 15.2, download: 28.4, upload: 12.1, latency: 32, terrain: "Pesisir dermaga teluk dengan latar bukit perairan tenang" },
-    { id: 2, timestamp: "2026-10-22 08:50", location: "Kantor Wali Nagari Mandeh", operator: "by.U", lat: -1.171200, lng: 100.419500, rsrp: -88.5, rsrq: -9.2, sinr: 13.5, download: 24.2, upload: 10.4, latency: 35, terrain: "Dataran pesisir perkampungan nagari di kaki perbukitan" },
-    { id: 3, timestamp: "2026-10-22 09:15", location: "Kawasan Wisata Pulau Cubadak", operator: "Telkomsel", lat: -1.218400, lng: 100.384200, rsrp: -106.0, rsrq: -14.0, sinr: 2.1, download: 4.2, upload: 1.1, latency: 98, terrain: "Pulau hutan tropis terpencil; sinyal terhalang kontur puncak pulau" },
-    { id: 4, timestamp: "2026-10-22 09:40", location: "Dermaga Carocok Anau Mandeh", operator: "by.U", lat: -1.178900, lng: 100.431000, rsrp: -92.0, rsrq: -10.5, sinr: 11.0, download: 19.0, upload: 7.5, latency: 42, terrain: "Pesisir jalan lingkar Mandeh menghadap teluk tertutup" },
-    { id: 5, timestamp: "2026-10-22 10:10", location: "Kantor Wali Nagari Sei Nyalo", operator: "Telkomsel", lat: -1.189500, lng: 100.428500, rsrp: -89.0, rsrq: -9.0, sinr: 14.0, download: 22.5, upload: 9.8, latency: 36, terrain: "Pusat pemerintahan nagari Sei Nyalo Mudiak Aia" },
-    { id: 6, timestamp: "2026-10-22 10:30", location: "Kantor Wali Nagari Sei Nyalo", operator: "by.U", lat: -1.189500, lng: 100.428500, rsrp: -90.5, rsrq: -9.8, sinr: 12.2, download: 21.0, upload: 8.5, latency: 38, terrain: "Pusat fasilitas umum nagari dekat pesisir teluk" },
-    { id: 7, timestamp: "2026-10-22 11:00", location: "Puncak Mandeh (Viewing Point)", operator: "Telkomsel", lat: -1.183400, lng: 100.412100, rsrp: -82.0, rsrq: -7.8, sinr: 18.5, download: 35.8, upload: 15.4, latency: 28, terrain: "Puncak elevasi tinggi (+120 mdpl); Line of Sight langsung bebas halangan" },
-    { id: 8, timestamp: "2026-10-22 11:20", location: "Puncak Mandeh (Viewing Point)", operator: "by.U", lat: -1.183400, lng: 100.412100, rsrp: -84.0, rsrq: -8.2, sinr: 17.0, download: 33.5, upload: 14.2, latency: 30, terrain: "Puncak gardu pandang wisata Raja Ampat-nya Sumbar" },
-    { id: 9, timestamp: "2026-10-22 11:50", location: "Kawasan Homestay & Pantai Nyalo", operator: "by.U", lat: -1.192100, lng: 100.425200, rsrp: -102.2, rsrq: -13.1, sinr: 3.5, download: 6.1, upload: 2.1, latency: 85, terrain: "Garis pantai berpasir; bayangan sinyal terhalang punggung bukit belakang" },
-    { id: 10, timestamp: "2026-10-22 12:15", location: "SMP/SD Nagari Sei Nyalo", operator: "Telkomsel", lat: -1.194000, lng: 100.427000, rsrp: -91.0, rsrq: -9.8, sinr: 12.0, download: 20.1, upload: 8.9, latency: 39, terrain: "Area fasilitas pendidikan nagari di lembah pesisir" },
-    { id: 11, timestamp: "2026-10-22 12:40", location: "Spot Tower Merah Putih Bukit Mandeh", operator: "Telkomsel", lat: -1.176200, lng: 100.408000, rsrp: -79.5, rsrq: -6.5, sinr: 21.0, download: 42.0, upload: 18.5, latency: 24, terrain: "Puncak bukit pemancar BTS terdekat (+160 mdpl); sinyal optimal" },
-    { id: 12, timestamp: "2026-10-22 13:10", location: "Pulau Kapo-Kapo & Mangrove Mandeh", operator: "Indosat", lat: -1.231000, lng: 100.395000, rsrp: -104.5, rsrq: -13.5, sinr: 2.8, download: 5.5, upload: 1.5, latency: 92, terrain: "Kawasan pulau mangrove terpencil di perairan barat daya teluk" },
-    { id: 13, timestamp: "2026-10-22 13:45", location: "Pulau Sironjong Gadang (Cliff Jump)", operator: "Telkomsel", lat: -1.214000, lng: 100.410500, rsrp: -94.2, rsrq: -10.2, sinr: 9.8, download: 17.5, upload: 6.8, latency: 45, terrain: "Pulau karang batu tegak (cliff); menerima sinyal pantulan dari bukit utama" },
-    { id: 14, timestamp: "2026-10-22 14:15", location: "Dermaga Nelayan TPI Sungai Nyalo", operator: "XL", lat: -1.197500, lng: 100.432000, rsrp: -96.5, rsrq: -11.0, sinr: 8.4, download: 14.8, upload: 5.2, latency: 52, terrain: "Muara sungai nelayan berbatasan dengan mangrove dan teluk" }
-];
-
-// 2. DATASET MENARA / TOWER BTS SELULER DI KAWASAN MANDEH & SEI NYALO
-const BTS_TOWERS = [{
-        id: "bts-merah-putih",
-        name: "Tower Merah Putih Bukit Mandeh",
-        badge: "Macro BTS Utama (Telkomsel/Telkom Group)",
-        operator: "Telkomsel / by.U",
-        type: "Combat Hilltop Tower 4G LTE",
-        lat: -1.176200,
-        lng: 100.408000,
-        height: "42 meter (+160 mdpl)",
-        radiusMeters: 4200, // 4.2 km radius cakupan
-        optimalRadiusMeters: 2200, // 2.2 km cakupan prima
-        sectors: "3 Sektor (120° Azimuth)",
-        frequency: "LTE Band 3 (1800 MHz) & Band 8 (900 MHz)",
-        description: "Menara BTS Merah Putih strategis yang berdiri kokoh di puncak perbukitan Mandeh. Menjadi tulang punggung transmisi seluler untuk sebagian besar Teluk Mandeh, Puncak Mandeh, Dermaga Tarusan, Nagari Mandeh, dan jalur penyeberangan kapal wisata.",
-        color: "#ef4444" // Merah
+    {
+        "id":  1,
+        "timestamp":  "2026-08-04 17:57",
+        "location":  "KM 0-1: Pusat Kawasan Mandeh (Start)",
+        "operator":  "Telkomsel",
+        "lat":  -1.192944,
+        "lng":  100.430115,
+        "rsrp":  -82.4,
+        "rsrq":  -8.7,
+        "sinr":  15,
+        "download":  0.36,
+        "upload":  0.27,
+        "latency":  null,
+        "ta":  5,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664304/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=74 | eNB 664304/CID 13 | Band L1 (2100 MHz) | Elevasi 5.3m | TA 5 (~390m)"
     },
     {
-        id: "bts-sei-nyalo",
-        name: "Tower Micro BTS Nagari Sei Nyalo",
-        badge: "Micro BTS Pemukiman Nagari",
-        operator: "Multi-Operator (Telkomsel & Indosat)",
-        type: "Microcell Nagari Tower",
-        lat: -1.189200,
-        lng: 100.428800,
-        height: "28 meter (+15 mdpl)",
-        radiusMeters: 2000, // 2.0 km radius cakupan
-        optimalRadiusMeters: 1000,
-        sectors: "Omni-directional 360°",
-        frequency: "LTE Band 1 (2100 MHz) & Band 3 (1800 MHz)",
-        description: "Menara microcell di pusat Nagari Sei Nyalo Mudiak Aia. Mengcover pemukiman warga desa, perkantoran wali nagari, sekolah dasar/SMP, homestay wisata, dan dermaga perahu nelayan Nyalo.",
-        color: "#0d9488" // Teal
+        "id":  2,
+        "timestamp":  "2026-08-04 17:59",
+        "location":  "KM 1-2: Jalan Utama Mandeh Timur",
+        "operator":  "Telkomsel",
+        "lat":  -1.191785,
+        "lng":  100.422709,
+        "rsrp":  -89.6,
+        "rsrq":  -10.9,
+        "sinr":  15,
+        "download":  0.18,
+        "upload":  0.08,
+        "latency":  null,
+        "ta":  3,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664304/CID 23",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=72 | eNB 664304/CID 23 | Band L1 (2100 MHz) | Elevasi 21.9m | TA 3 (~234m)"
     },
     {
-        id: "bts-cubadak",
-        name: "Tower Repeater Maritim Pulau Cubadak",
-        badge: "Solar Repeater Maritim (Bakti Kominfo)",
-        operator: "Telkomsel / Bakti Kominfo",
-        type: "Solar Powered Maritime Repeater",
-        lat: -1.215000,
-        lng: 100.388000,
-        height: "22 meter (+35 mdpl)",
-        radiusMeters: 1600, // 1.6 km radius cakupan
-        optimalRadiusMeters: 800,
-        sectors: "2 Sektor Maritim (East/North-East)",
-        frequency: "LTE Band 8 (900 MHz Jangkauan Jauh)",
-        description: "Pemancar tenaga surya maritim di pesisir Pulau Cubadak untuk melayani resort wisata, perahu wisata, dan nelayan tradisional di perairan pulau-pulau luar Mandeh.",
-        color: "#0284c7" // Ocean Blue
+        "id":  3,
+        "timestamp":  "2026-08-04 18:01",
+        "location":  "KM 2-3: Ruas Perbukitan Mandeh",
+        "operator":  "Telkomsel",
+        "lat":  -1.196882,
+        "lng":  100.417496,
+        "rsrp":  -87.3,
+        "rsrq":  -9.8,
+        "sinr":  15,
+        "download":  0.28,
+        "upload":  0.13,
+        "latency":  null,
+        "ta":  11,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664304/CID 23",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=66 | eNB 664304/CID 23 | Band L1 (2100 MHz) | Elevasi 18.6m | TA 11 (~858m)"
     },
     {
-        id: "bts-tarusan-raya",
-        name: "Tower Induk Gateway Tarusan Raya",
-        badge: "Macro Gateway BTS",
-        operator: "Telkomsel, XL, Indosat (Tower Bersama)",
-        type: "Lattice Mast Backbone BTS",
-        lat: -1.155000,
-        lng: 100.425000,
-        height: "52 meter (+20 mdpl)",
-        radiusMeters: 5000, // 5.0 km radius cakupan
-        optimalRadiusMeters: 2800,
-        sectors: "3 Sektor (120°)",
-        frequency: "LTE Band 1, 3, 8 & 40 (Carrier Aggregation)",
-        description: "Tower induk transmisi fiber optik backbone Kecamatan Koto XI Tarusan yang menghubungkan jaringan darat Pesisir Selatan ke arah gerbang wisata Mandeh.",
-        color: "#6366f1" // Indigo
+        "id":  4,
+        "timestamp":  "2026-08-04 18:03",
+        "location":  "KM 3-4: Transisi Pinang Nyalo Selatan",
+        "operator":  "Telkomsel",
+        "lat":  -1.195577,
+        "lng":  100.409886,
+        "rsrp":  -106.2,
+        "rsrq":  -9.7,
+        "sinr":  9.1,
+        "download":  0.18,
+        "upload":  0.17,
+        "latency":  null,
+        "ta":  33,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664191/CID 33",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=77 | eNB 664191/CID 33 | Band L1 (2100 MHz) | Elevasi 8.3m | TA 33 (~2574m)"
+    },
+    {
+        "id":  5,
+        "timestamp":  "2026-08-04 18:05",
+        "location":  "KM 4-5: Lembah Pesisir Tengah",
+        "operator":  "Telkomsel",
+        "lat":  -1.192742,
+        "lng":  100.401717,
+        "rsrp":  -95.7,
+        "rsrq":  -9.1,
+        "sinr":  8,
+        "download":  0.04,
+        "upload":  0.07,
+        "latency":  null,
+        "ta":  24,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=71 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 17.8m | TA 24 (~1872m)"
+    },
+    {
+        "id":  6,
+        "timestamp":  "2026-08-04 18:07",
+        "location":  "KM 5-6: Ruas Tengah Teluk Mandeh",
+        "operator":  "Telkomsel",
+        "lat":  -1.186577,
+        "lng":  100.403336,
+        "rsrp":  -97.7,
+        "rsrq":  -8.7,
+        "sinr":  8,
+        "download":  0.24,
+        "upload":  0.34,
+        "latency":  null,
+        "ta":  11,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=70 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 14.9m | TA 11 (~858m)"
+    },
+    {
+        "id":  7,
+        "timestamp":  "2026-08-04 18:08",
+        "location":  "KM 6-7: Tikungan Pesisir Tengah",
+        "operator":  "Telkomsel",
+        "lat":  -1.180991,
+        "lng":  100.407862,
+        "rsrp":  -104.4,
+        "rsrq":  -9.3,
+        "sinr":  9.8,
+        "download":  5.74,
+        "upload":  0.34,
+        "latency":  null,
+        "ta":  14,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=70 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 4.8m | TA 14 (~1092m)"
+    },
+    {
+        "id":  8,
+        "timestamp":  "2026-08-04 18:12",
+        "location":  "KM 7-8: Ruas Pinang Nyalo",
+        "operator":  "Telkomsel",
+        "lat":  -1.1796,
+        "lng":  100.403825,
+        "rsrp":  -98.8,
+        "rsrq":  -8.8,
+        "sinr":  11,
+        "download":  0.07,
+        "upload":  0.03,
+        "latency":  null,
+        "ta":  12,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=87 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 1.9m | TA 12 (~936m)"
+    },
+    {
+        "id":  9,
+        "timestamp":  "2026-08-04 18:17",
+        "location":  "KM 8-9: Jalan Lingkar Pinang Nyalo",
+        "operator":  "Telkomsel",
+        "lat":  -1.17943,
+        "lng":  100.405233,
+        "rsrp":  -100.8,
+        "rsrq":  -9.2,
+        "sinr":  11,
+        "download":  0.28,
+        "upload":  0.14,
+        "latency":  null,
+        "ta":  12,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=80 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 2.8m | TA 12 (~936m)"
+    },
+    {
+        "id":  10,
+        "timestamp":  "2026-08-04 18:20",
+        "location":  "KM 9-10: Perbukitan Pinang Nyalo",
+        "operator":  "Telkomsel",
+        "lat":  -1.177652,
+        "lng":  100.401232,
+        "rsrp":  -103.3,
+        "rsrq":  -10,
+        "sinr":  9.3,
+        "download":  0.07,
+        "upload":  0.03,
+        "latency":  null,
+        "ta":  11,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=73 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 10.3m | TA 11 (~858m)"
+    },
+    {
+        "id":  11,
+        "timestamp":  "2026-08-04 18:22",
+        "location":  "KM 10-11: Dekat Sel Dominan (eNB 664303)",
+        "operator":  "Telkomsel",
+        "lat":  -1.179257,
+        "lng":  100.393094,
+        "rsrp":  -79.2,
+        "rsrq":  -8.6,
+        "sinr":  5,
+        "download":  0.11,
+        "upload":  0.18,
+        "latency":  null,
+        "ta":  4,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 13",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=73 | eNB 664303/CID 13 | Band L1 (2100 MHz) | Elevasi 16.5m | TA 4 (~312m)"
+    },
+    {
+        "id":  12,
+        "timestamp":  "2026-08-04 18:24",
+        "location":  "KM 11-12: Penurunan Sebelum Blankspot",
+        "operator":  "Telkomsel",
+        "lat":  -1.180582,
+        "lng":  100.385335,
+        "rsrp":  -101.7,
+        "rsrq":  -9.7,
+        "sinr":  3.6,
+        "download":  0.23,
+        "upload":  0.13,
+        "latency":  null,
+        "ta":  14,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 664303/CID 33",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=80 | eNB 664303/CID 33 | Band L1 (2100 MHz) | Elevasi 18.5m | TA 14 (~1092m)"
+    },
+    {
+        "id":  13,
+        "timestamp":  "2026-08-04 18:26",
+        "location":  "KM 12-13: Ruas Sungai Nyalo (Blankspot Awal)",
+        "operator":  "Telkomsel",
+        "lat":  -1.17414,
+        "lng":  100.386193,
+        "rsrp":  -117.8,
+        "rsrq":  -7.5,
+        "sinr":  0.2,
+        "download":  0.96,
+        "upload":  0.99,
+        "latency":  null,
+        "ta":  38,
+        "band":  "2G/No Service",
+        "nodeCell":  "eNB 664191/CID 33",
+        "noServicePct":  59.7,
+        "terrain":  "Sampel n=67 | eNB 664191/CID 33 | Band 2G/No Service | Elevasi 28.3m | TA 38 (~2964m) | Tanpa Layanan: 59.7%"
+    },
+    {
+        "id":  14,
+        "timestamp":  "2026-08-04 18:28",
+        "location":  "KM 13-14: Ruas Sungai Nyalo (Blankspot Lanjut)",
+        "operator":  "Telkomsel",
+        "lat":  -1.167339,
+        "lng":  100.381809,
+        "rsrp":  -111.8,
+        "rsrq":  -3.4,
+        "sinr":  0,
+        "download":  1.14,
+        "upload":  1.16,
+        "latency":  null,
+        "ta":  13,
+        "band":  "2G/No Service",
+        "nodeCell":  "eNB 664191/CID 33",
+        "noServicePct":  57.1,
+        "terrain":  "Sampel n=77 | eNB 664191/CID 33 | Band 2G/No Service | Elevasi 1m | TA 13 (~1014m) | Tanpa Layanan: 57.1%"
+    },
+    {
+        "id":  15,
+        "timestamp":  "2026-08-04 18:30",
+        "location":  "KM 14-15: Ruas Barat Laut (eNB 67094)",
+        "operator":  "Telkomsel",
+        "lat":  -1.160043,
+        "lng":  100.383942,
+        "rsrp":  -111.4,
+        "rsrq":  -9.1,
+        "sinr":  8.5,
+        "download":  2.34,
+        "upload":  1.3,
+        "latency":  null,
+        "ta":  21,
+        "band":  "L3 (1800 MHz)",
+        "nodeCell":  "eNB 67094/CID 21",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=87 | eNB 67094/CID 21 | Band L3 (1800 MHz) | Elevasi 11.9m | TA 21 (~1638m)"
+    },
+    {
+        "id":  16,
+        "timestamp":  "2026-08-04 18:32",
+        "location":  "KM 15-16: Perbukitan Sungai Nyalo Barat",
+        "operator":  "Telkomsel",
+        "lat":  -1.151927,
+        "lng":  100.385202,
+        "rsrp":  -123.1,
+        "rsrq":  -14.5,
+        "sinr":  -0.5,
+        "download":  1.29,
+        "upload":  1.26,
+        "latency":  null,
+        "ta":  19,
+        "band":  "L3 (1800 MHz)",
+        "nodeCell":  "eNB 67094/CID 21",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=78 | eNB 67094/CID 21 | Band L3 (1800 MHz) | Elevasi 13.5m | TA 19 (~1482m)"
+    },
+    {
+        "id":  17,
+        "timestamp":  "2026-08-04 18:34",
+        "location":  "KM 16-17: Permukiman Sungai Nyalo",
+        "operator":  "Telkomsel",
+        "lat":  -1.146421,
+        "lng":  100.385473,
+        "rsrp":  -110.1,
+        "rsrq":  -10.2,
+        "sinr":  9.3,
+        "download":  1.5,
+        "upload":  1.36,
+        "latency":  null,
+        "ta":  14,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 620094/CID 23",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=76 | eNB 620094/CID 23 | Band L1 (2100 MHz) | Elevasi 18.3m | TA 14 (~1092m)"
+    },
+    {
+        "id":  18,
+        "timestamp":  "2026-08-04 18:35",
+        "location":  "KM 17-17.6: Ujung Ruas Sungai Nyalo (Finish)",
+        "operator":  "Telkomsel",
+        "lat":  -1.143213,
+        "lng":  100.380093,
+        "rsrp":  -103.1,
+        "rsrq":  -8.8,
+        "sinr":  11.1,
+        "download":  1.02,
+        "upload":  1.02,
+        "latency":  null,
+        "ta":  14,
+        "band":  "L1 (2100 MHz)",
+        "nodeCell":  "eNB 620094/CID 23",
+        "noServicePct":  0,
+        "terrain":  "Sampel n=39 | eNB 620094/CID 23 | Band L1 (2100 MHz) | Elevasi 0.5m | TA 14 (~1092m)"
     }
 ];
 
+const DRIVE_TEST_ROUTE = [[-1.19469,100.43405,-73,"4G"],[-1.194311,100.433694,-78,"4G"],[-1.194373,100.432971,-89,"4G"],[-1.19428,100.43238,-88,"4G"],[-1.193808,100.431771,-85,"4G"],[-1.193556,100.431195,-79,"4G"],[-1.193307,100.430688,-67,"4G"],[-1.193065,100.430268,-89,"4G"],[-1.192739,100.429896,-94,"4G"],[-1.19238,100.429564,-78,"4G"],[-1.19202,100.429184,-77,"4G"],[-1.191559,100.428691,-80,"4G"],[-1.191283,100.42825,-93,"4G"],[-1.19093,100.427797,-85,"4G"],[-1.190745,100.42714,-77,"4G"],[-1.191041,100.426529,-91,"4G"],[-1.191604,100.426056,-92,"4G"],[-1.192053,100.425553,-100,"4G"],[-1.192111,100.42494,-106,"4G"],[-1.192156,100.424445,-106,"4G"],[-1.192247,100.424054,-84,"4G"],[-1.191971,100.423308,-84,"4G"],[-1.191785,100.422709,-92,"4G"],[-1.192257,100.422184,-87,"4G"],[-1.192693,100.421985,-97,"4G"],[-1.193301,100.421857,-85,"4G"],[-1.193673,100.421388,-82,"4G"],[-1.193845,100.420844,-76,"4G"],[-1.194173,100.4203,-77,"4G"],[-1.194718,100.420198,-84,"4G"],[-1.195218,100.419905,-67,"4G"],[-1.195555,100.419376,-80,"4G"],[-1.196202,100.41888,-72,"4G"],[-1.196585,100.418248,-74,"4G"],[-1.197229,100.417843,-76,"4G"],[-1.197367,100.417498,-81,"4G"],[-1.196778,100.417441,-95,"4G"],[-1.196564,100.416688,-97,"4G"],[-1.197061,100.415991,-96,"4G"],[-1.196806,100.415344,-100,"4G"],[-1.196632,100.414727,-98,"4G"],[-1.196679,100.414223,-101,"4G"],[-1.196782,100.413731,-97,"4G"],[-1.196876,100.413254,-103,"4G"],[-1.196924,100.412777,-107,"4G"],[-1.196919,100.412315,-102,"4G"],[-1.197066,100.411764,-100,"4G"],[-1.196961,100.411176,-104,"4G"],[-1.196378,100.410924,-124,"4G"],[-1.195931,100.410583,-114,"4G"],[-1.195577,100.409886,-115,"4G"],[-1.195181,100.40927,-110,"4G"],[-1.194965,100.408864,-105,"4G"],[-1.194922,100.408331,-104,"4G"],[-1.194905,100.407831,-105,"4G"],[-1.194805,100.407352,-97,"4G"],[-1.194337,100.406767,-107,"4G"],[-1.194234,100.40622,-108,"4G"],[-1.194283,100.405705,-105,"4G"],[-1.194359,100.405113,-98,"4G"],[-1.194137,100.404431,-96,"4G"],[-1.193716,100.403704,-105,"4G"],[-1.193479,100.402954,-91,"4G"],[-1.193295,100.402423,-91,"4G"],[-1.193122,100.402047,-96,"4G"],[-1.192589,100.401672,-94,"4G"],[-1.19191,100.401382,-98,"4G"],[-1.191372,100.401189,-96,"4G"],[-1.19086,100.40101,-93,"4G"],[-1.190361,100.400888,-94,"4G"],[-1.189633,100.400832,-98,"4G"],[-1.189162,100.400486,-103,"4G"],[-1.188734,100.400222,-100,"4G"],[-1.188075,100.400218,-112,"4G"],[-1.187713,100.400902,-98,"4G"],[-1.187454,100.401657,-97,"4G"],[-1.187413,100.402138,-96,"4G"],[-1.187249,100.402593,-100,"4G"],[-1.186945,100.403032,-87,"4G"],[-1.186577,100.403336,-98,"4G"],[-1.186041,100.403485,-105,"4G"],[-1.185254,100.403657,-94,"4G"],[-1.184666,100.403175,-101,"4G"],[-1.183972,100.402916,-83,"4G"],[-1.183427,100.40291,-96,"4G"],[-1.182759,100.403062,-103,"4G"],[-1.182242,100.403557,-100,"4G"],[-1.181867,100.403851,-105,"4G"],[-1.181644,100.404342,-111,"4G"],[-1.181286,100.405033,-107,"4G"],[-1.181082,100.405538,-96,"4G"],[-1.181022,100.406356,-93,"4G"],[-1.181143,100.407124,-108,"4G"],[-1.180991,100.407862,-110,"4G"],[-1.180293,100.408076,-104,"4G"],[-1.179709,100.408469,-108,"4G"],[-1.179235,100.40845,-108,"4G"],[-1.179022,100.408018,-101,"4G"],[-1.17907,100.407443,-105,"4G"],[-1.179252,100.406945,-105,"4G"],[-1.179367,100.406423,-100,"4G"],[-1.17916,100.40603,-104,"4G"],[-1.178661,100.405996,-109,"4G"],[-1.178824,100.405749,-102,"4G"],[-1.179161,100.406038,-102,"4G"],[-1.179391,100.405732,-86,"4G"],[-1.179475,100.405193,-92,"4G"],[-1.179546,100.404691,-93,"4G"],[-1.179614,100.404167,-100,"4G"],[-1.179627,100.403622,-104,"4G"],[-1.179804,100.403139,-98,"4G"],[-1.18005,100.402679,-100,"4G"],[-1.18006,100.402152,-95,"4G"],[-1.180083,100.401624,-97,"4G"],[-1.180448,100.401192,-101,"4G"],[-1.180894,100.400928,-100,"4G"],[-1.180895,100.40093,-93,"4G"],[-1.180476,100.40115,-96,"4G"],[-1.180059,100.401581,-104,"4G"],[-1.180019,100.402093,-100,"4G"],[-1.180015,100.402567,-100,"4G"],[-1.179823,100.403006,-102,"4G"],[-1.179644,100.403463,-107,"4G"],[-1.179564,100.404003,-108,"4G"],[-1.179525,100.404506,-95,"4G"],[-1.179468,100.405012,-94,"4G"],[-1.179401,100.405515,-93,"4G"],[-1.179351,100.406007,-89,"4G"],[-1.179325,100.406521,-98,"4G"],[-1.179202,100.407045,-104,"4G"],[-1.178958,100.407321,-105,"4G"],[-1.178571,100.406705,-110,"4G"],[-1.178247,100.406049,-104,"4G"],[-1.178179,100.405278,-96,"4G"],[-1.178187,100.404786,-108,"4G"],[-1.178212,100.404282,-101,"4G"],[-1.178249,100.403818,-103,"4G"],[-1.178351,100.403342,-98,"4G"],[-1.178479,100.402872,-99,"4G"],[-1.178326,100.402217,-78,"4G"],[-1.177834,100.40165,-98,"4G"],[-1.177549,100.400941,-106,"4G"],[-1.177394,100.400202,-112,"4G"],[-1.17745,100.399624,-109,"4G"],[-1.177773,100.399021,-117,"4G"],[-1.178083,100.398537,-115,"4G"],[-1.178743,100.398171,-108,"4G"],[-1.179171,100.397786,-100,"4G"],[-1.179343,100.397117,-84,"4G"],[-1.179077,100.396658,-86,"4G"],[-1.178688,100.39602,-89,"4G"],[-1.178679,100.395489,-93,"4G"],[-1.178798,100.394904,-73,"4G"],[-1.179,100.394459,-70,"4G"],[-1.179265,100.39397,-77,"4G"],[-1.179279,100.39326199999999,-76,"4G"],[-1.17912,100.392653,-82,"4G"],[-1.179082,100.391985,-82,"4G"],[-1.179474,100.391619,-75,"4G"],[-1.179735,100.391141,-78,"4G"],[-1.179997,100.390641,-69,"4G"],[-1.180419,100.390045,-68,"4G"],[-1.180787,100.389529,-89,"4G"],[-1.181068,100.389131,-76,"4G"],[-1.181499,100.388467,-69,"4G"],[-1.181571,100.387961,-74,"4G"],[-1.181914,100.387584,-67,"4G"],[-1.182014,100.387003,-74,"4G"],[-1.181852,100.386351,-87,"4G"],[-1.181483,100.385819,-95,"4G"],[-1.180933,100.385471,-98,"4G"],[-1.180375,100.385439,-117,"4G"],[-1.180124,100.38566,-134,"4G"],[-1.179761,100.385755,-123,"4G"],[-1.179176,100.385775,-122,"4G"],[-1.178598,100.385742,-123,"4G"],[-1.178066,100.385937,-124,"4G"],[-1.177589,100.386012,-128,"4G"],[-1.177125,100.385874,-109,"2G"],[-1.176494,100.386033,-109,"2G"],[-1.176216,100.386533,-109,"2G"],[-1.17598,100.387102,-113,"2G"],[-1.175485,100.387469,-120,"4G"],[-1.174668,100.387413,-128,"4G"],[-1.174488,100.387011,-200,"--"],[-1.17442,100.38689,-200,"--"],[-1.174333,100.386768,-200,"--"],[-1.174247,100.386641,-200,"--"],[-1.174178,100.386495,-200,"--"],[-1.174141,100.386341,-200,"--"],[-1.17414,100.386193,-200,"--"],[-1.174156,100.386075,-200,"--"],[-1.174167,100.385982,-200,"--"],[-1.174158,100.385875,-200,"--"],[-1.174132,100.385757,-200,"--"],[-1.174099,100.385658,-200,"--"],[-1.174059,100.385544,-200,"--"],[-1.174031,100.385456,-200,"--"],[-1.174006,100.385351,-200,"--"],[-1.173977,100.385233,-200,"--"],[-1.173946,100.385111,-200,"--"],[-1.173912,100.384984,-200,"--"],[-1.173876,100.384847,-200,"--"],[-1.173829,100.384697,-200,"--"],[-1.173767,100.384545,-200,"--"],[-1.173676,100.384394,-200,"--"],[-1.173572,100.384249,-200,"--"],[-1.173513,100.384179,-200,"--"],[-1.173454,100.384107,-200,"--"],[-1.173336,100.383974,-200,"--"],[-1.17322,100.383875,-200,"--"],[-1.173075,100.383819,-200,"--"],[-1.17294,100.383794,-200,"--"],[-1.172804,100.383783,-200,"--"],[-1.172666,100.383779,-200,"--"],[-1.172534,100.383765,-200,"--"],[-1.17239,100.383742,-200,"--"],[-1.172237,100.383716,-200,"--"],[-1.172075,100.383681,-200,"--"],[-1.171909,100.38364,-200,"--"],[-1.171747,100.383604,-200,"--"],[-1.171582,100.383571,-200,"--"],[-1.171406,100.383566,-200,"--"],[-1.171312,100.383576,-200,"--"],[-1.171221,100.383588,-200,"--"],[-1.171125,100.383599,-200,"--"],[-1.171031,100.383614,-200,"--"],[-1.170935,100.383625,-200,"--"],[-1.170761,100.383642,-200,"--"],[-1.170597,100.383637,-200,"--"],[-1.170457,100.383586,-200,"--"],[-1.170362,100.383473,-200,"--"],[-1.17028,100.383336,-200,"--"],[-1.170187,100.383191,-200,"--"],[-1.170133,100.383118,-200,"--"],[-1.170074,100.38304,-200,"--"],[-1.170013,100.382963,-200,"--"],[-1.16995,100.382886,-200,"--"],[-1.169892,100.382808,-200,"--"],[-1.169796,100.382662,-200,"--"],[-1.169718,100.382522,-200,"--"],[-1.169618,100.382406,-200,"--"],[-1.169484,100.382313,-200,"--"],[-1.169332,100.382247,-200,"--"],[-1.169154,100.382208,-200,"--"],[-1.169061,100.382193,-200,"--"],[-1.168963,100.382177,-200,"--"],[-1.168865,100.382162,-200,"--"],[-1.168763,100.382147,-200,"--"],[-1.168659,100.382136,-200,"--"],[-1.168557,100.382121,-200,"--"],[-1.168451,100.382102,-200,"--"],[-1.168348,100.382088,-200,"--"],[-1.168243,100.382071,-200,"--"],[-1.168142,100.382054,-200,"--"],[-1.168041,100.382039,-200,"--"],[-1.167948,100.382021,-200,"--"],[-1.167859,100.382002,-200,"--"],[-1.167687,100.381948,-200,"--"],[-1.167602,100.381911,-200,"--"],[-1.167517,100.381874,-200,"--"],[-1.16743,100.381839,-200,"--"],[-1.167339,100.381809,-200,"--"],[-1.167244,100.381781,-200,"--"],[-1.167143,100.381754,-200,"--"],[-1.16704,100.381726,-200,"--"],[-1.166934,100.381703,-200,"--"],[-1.166835,100.381683,-200,"--"],[-1.166835,100.381683,-120,"4G"],[-1.166551,100.38164,-128,"4G"],[-1.165903,100.381828,-109,"2G"],[-1.165067,100.381789,-113,"2G"],[-1.164527,100.381491,-109,"2G"],[-1.164254,100.381126,-103,"2G"],[-1.163646,100.381118,-103,"2G"],[-1.163131,100.381539,-99,"2G"],[-1.162455,100.381976,-99,"2G"],[-1.16203,100.38217,-93,"2G"],[-1.161621,100.382348,-111,"4G"],[-1.160926,100.382533,-107,"4G"],[-1.160577,100.38267,-113,"4G"],[-1.160385,100.383082,-110,"4G"],[-1.160277,100.383519,-114,"4G"],[-1.160043,100.383942,-118,"4G"],[-1.159764,100.384486,-111,"4G"],[-1.159163,100.385125,-117,"4G"],[-1.158754,100.385354,-118,"4G"],[-1.158511,100.385502,-118,"4G"],[-1.158086,100.385659,-110,"4G"],[-1.157607,100.385749,-112,"4G"],[-1.157222,100.385824,-126,"4G"],[-1.156847,100.385908,-117,"4G"],[-1.156369,100.386174,-124,"4G"],[-1.155687,100.385809,-122,"4G"],[-1.155175,100.38541,-123,"4G"],[-1.15449,100.385094,-118,"4G"],[-1.15405,100.385047,-121,"4G"],[-1.153425,100.385046,-118,"4G"],[-1.152747,100.385094,-126,"4G"],[-1.152235,100.385154,-126,"4G"],[-1.151615,100.385238,-125,"4G"],[-1.151167,100.385327,-122,"4G"],[-1.150769,100.385489,-122,"4G"],[-1.150352,100.385918,-120,"4G"],[-1.150168,100.386159,-120,"4G"],[-1.149696,100.38642,-130,"4G"],[-1.149138,100.386696,-119,"4G"],[-1.148758,100.386933,-115,"4G"],[-1.148241,100.387193,-126,"4G"],[-1.148001,100.387605,-117,"4G"],[-1.147455,100.387986,-106,"4G"],[-1.147035,100.387485,-114,"4G"],[-1.146814,100.386993,-117,"4G"],[-1.146749,100.386511,-118,"4G"],[-1.146871,100.385764,-117,"4G"],[-1.146421,100.385473,-112,"4G"],[-1.145954,100.385072,-108,"4G"],[-1.145809,100.384544,-95,"4G"],[-1.145646,100.383938,-95,"4G"],[-1.145391,100.383318,-100,"4G"],[-1.145194,100.382644,-110,"4G"],[-1.145,100.382048,-116,"4G"],[-1.144743,100.381831,-120,"4G"],[-1.144386,100.381418,-113,"4G"],[-1.144271,100.380671,-109,"4G"],[-1.144246,100.380149,-108,"4G"],[-1.143532,100.38003,-100,"4G"],[-1.142717,100.380083,-102,"4G"],[-1.141904,100.380011,-100,"4G"],[-1.141783,100.380038,-104,"4G"],[-1.142408,100.380084,-99,"4G"],[-1.142541,100.380096,-104,"4G"]];
+// 2. DATASET SITE BTS TELKOMSEL, ZONA BLANKSPOT & KANDIDAT SITE (BERDASARKAN RISET DRIVE TEST & DEMNAS)
+const BTS_TOWERS = [{
+        id: "bts-pusat-mandeh",
+        name: "Site 4G Utama Pusat Mandeh (eNB 664304)",
+        badge: "Site 4G Eksisting Telkomsel (PLMN 510-10)",
+        operator: "Telkomsel",
+        type: "Macro BTS 4G LTE (Cell ID 13 & 23)",
+        lat: -1.194224,
+        lng: 100.424593,
+        height: "Data Elevasi Site (Analisis Regresi & TA)",
+        radiusMeters: 2890, // Estimasi jarak Persentil-90 Timing Advance (2.89 km)
+        optimalRadiusMeters: 1000, // Zona < 1 km (RSRP rata-rata -85.28 dBm, SINR 15.0 dB)
+        sectors: "Multi-Sektor (CID 13, 23)",
+        frequency: "LTE Band 1 (2100 MHz) & Band 3 (1800 MHz)",
+        description: "Site 4G utama yang melayani Pusat Kawasan Mandeh secara langsung. Pada jarak < 1 km menghasilkan RSRP rata-rata -85.28 dBm (kategori Baik) dan throughput puncak hingga 5.75 Mbps.",
+        color: "#0d9488"
+    },
+    {
+        id: "bts-pinang-nyalo",
+        name: "BTS Eksisting Pinang Nyalo (Ruas Barat Laut)",
+        badge: "Site Eksisting (Analisis Line of Sight DEMNAS)",
+        operator: "Telkomsel",
+        type: "Macro BTS Eksisting (Terhalang Bukit)",
+        lat: -1.145226,
+        lng: 100.381508,
+        height: "Terhalang Punggungan ±520 m",
+        radiusMeters: 2500, // Estimasi visual jangkauan teoritis sebelum terblokir bukit
+        optimalRadiusMeters: 1000,
+        sectors: "Sektoral",
+        frequency: "LTE Band 1 (2100 MHz) / Band 3 (1800 MHz)",
+        description: "Site eksisting di Pinang Nyalo yang teridentifikasi dalam analisis profil terrain QGIS/DEMNAS 8m. Lintasan gelombang menuju permukiman Sungai Nyalo terblokir punggungan bukit ±520 m sehingga menimbulkan daerah bayangan radio.",
+        color: "#0284c7"
+    },
+    {
+        id: "zona-blankspot-nyalo",
+        name: "Pusat Blankspot Sungai Nyalo (KM 12.39–13.57)",
+        badge: "Zona Tanpa Layanan Terverifikasi (84 Detik)",
+        operator: "Telkomsel (NO_COVERAGE)",
+        type: "Area Blankspot ±1.18 km (Elevasi ~10 m dpl)",
+        lat: -1.171100,
+        lng: 100.383620,
+        height: "Elevasi ±10 m dpl",
+        radiusMeters: 590, // Diameter ~1.18 km ruas tanpa layanan
+        optimalRadiusMeters: 250,
+        sectors: "0% Cakupan (Lost Service)",
+        frequency: "Tidak Ada Sinyal (NO_COVERAGE)",
+        description: "Segmen blankspot penuh sepanjang ±1.18 km di ruas Sungai Nyalo (KM 12.39–13.57). Menyebabkan kehilangan layanan total selama 84 detik (6.4% waktu drive test) akibat terhalang punggungan bukit ±520 m.",
+        color: "#ef4444"
+    },
+    {
+        id: "kandidat-site-baru",
+        name: "Rekomendasi Site 4G Baru (Sungai Nyalo–Pinang Nyalo)",
+        badge: "Usulan Infrastruktur Baru (LOS Terverifikasi)",
+        operator: "Telkomsel / BAKTI Kominfo",
+        type: "Kandidat Punggungan Bukit (±60 m dpl)",
+        lat: -1.168500,
+        lng: 100.387500,
+        height: "Punggungan Bukit ±60 m dpl (LOS Bersih)",
+        radiusMeters: 3000, // Proyeksi cakupan jika dibangun dengan Band 8 (900 MHz) + Band 1/3
+        optimalRadiusMeters: 1500,
+        sectors: "3 Sektor (Rekomendasi 900/1800/2100 MHz)",
+        frequency: "Rekomendasi LTE Band 8 (900 MHz) & Band 1/3",
+        description: "Kandidat penempatan satu site 4G baru pada punggungan bukit menghadap lembah permukiman Sungai Nyalo–Pinang Nyalo. Berdasarkan analisis DEMNAS QGIS, profil elevasi turun bersih menuju pesisir tanpa penghalang Line of Sight.",
+        color: "#6366f1"
+    }
+];
 // 3. STATE VARIABEL APLIKASI
 const FIXED_HISTORICAL_DATA = [...INITIAL_DEMO_DATA];
 
@@ -196,7 +524,7 @@ function initLiveTimestamp() {
 
 // 5. PENYIMPANAN LOCALSTORAGE
 function loadDatasetFromStorage() {
-    const saved = localStorage.getItem('kkn_mandeh_network_data_historic');
+    const saved = localStorage.getItem('kkn_mandeh_telkomsel_drivetest_v2');
     if (saved) {
         try {
             activeDataset = JSON.parse(saved);
@@ -210,7 +538,7 @@ function loadDatasetFromStorage() {
 }
 
 function saveDatasetToStorage() {
-    localStorage.setItem('kkn_mandeh_network_data_historic', JSON.stringify(activeDataset));
+    localStorage.setItem('kkn_mandeh_telkomsel_drivetest_v2', JSON.stringify(activeDataset));
 }
 
 // 6. INISIALISASI PETA LEAFLET DENGAN LAYER GOOGLE MAPS & TOWER BTS
@@ -512,6 +840,10 @@ function getGoogleMapsDirectUrl(lat, lng) {
     return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
 }
 
+function formatLatency(val) {
+    return (val !== null && val !== undefined && !isNaN(val)) ? `${val} ms` : 'N/A';
+}
+
 function copyCoordinates(lat, lng) {
     const text = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
     if (navigator.clipboard) {
@@ -628,7 +960,7 @@ function updateMapMarkers(filteredData) {
                         </div>
                         <div>
                             <span class="text-[10px] text-slate-500 block">Latency Ping</span>
-                            <strong class="text-sm font-extrabold text-amber-600">${item.latency} ms</strong>
+                            <strong class="text-sm font-extrabold text-amber-600">${formatLatency(item.latency)}</strong>
                         </div>
                     </div>
 
@@ -895,7 +1227,7 @@ function updateHubEarthDetails() {
             </div>
             <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
                 <span class="text-[10px] text-slate-400 font-sans block">Latensi Ping</span>
-                <strong class="text-amber-600 text-sm font-extrabold">${item.latency} ms</strong>
+                <strong class="text-amber-600 text-sm font-extrabold">${formatLatency(item.latency)}</strong>
             </div>
         </div>
     `;
@@ -1049,7 +1381,7 @@ function updateOperatorBenchmark(data) {
                 </div>
                 <div>
                     <span class="text-[9px] text-slate-500 block">Latency</span>
-                    <strong class="text-amber-600 font-mono">${avgLat} ms</strong>
+                    <strong class="text-amber-600 font-mono">${avgLat}</strong>
                 </div>
                 <div>
                     <span class="text-[9px] text-slate-500 block">Avg RSRP</span>
@@ -1097,7 +1429,7 @@ function updateSummaryTable(data) {
         }
 
         const tr = document.createElement('tr');
-        tr.className = "hover:bg-slate-50 transition";
+        tr.className = "summary-report-row hover:bg-slate-50 transition";
         tr.innerHTML = `
             <td class="p-3.5 font-semibold text-slate-900">${g.location}</td>
             <td class="p-3.5"><span class="px-2.5 py-1 bg-slate-100 rounded-lg text-slate-700 border border-slate-200 font-semibold text-[11px]">${g.operator}</span></td>
@@ -1168,7 +1500,7 @@ function updateRawDataTable(data) {
             <td class="p-3 text-right font-mono text-slate-500">${item.rsrq}</td>
             <td class="p-3 text-right font-mono text-slate-500">${item.sinr}</td>
             <td class="p-3 text-right font-mono text-slate-700">${item.download} / ${item.upload}</td>
-            <td class="p-3 text-right font-mono text-amber-600 font-semibold">${item.latency} ms</td>
+            <td class="p-3 text-right font-mono text-amber-600 font-semibold">${formatLatency(item.latency)}</td>
             <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cat.badgeClass}">${cat.name}</span></td>
             <td class="p-3 text-center no-print">
                 <div class="flex items-center justify-center gap-1">
@@ -1211,7 +1543,7 @@ function openEditModal(id) {
     document.getElementById('editSINR').value = item.sinr;
     document.getElementById('editDownload').value = item.download;
     document.getElementById('editUpload').value = item.upload;
-    document.getElementById('editLatency').value = item.latency;
+    document.getElementById('editLatency').value = (item.latency !== null && item.latency !== undefined) ? item.latency : '';
     document.getElementById('editLat').value = item.lat;
     document.getElementById('editLng').value = item.lng;
     document.getElementById('editTerrain').value = item.terrain || '';
@@ -1245,7 +1577,7 @@ function handleEditFormSubmit(e) {
         sinr: parseFloat(document.getElementById('editSINR').value),
         download: parseFloat(document.getElementById('editDownload').value),
         upload: parseFloat(document.getElementById('editUpload').value),
-        latency: parseInt(document.getElementById('editLatency').value),
+        latency: document.getElementById('editLatency').value ? parseInt(document.getElementById('editLatency').value) : null,
         terrain: document.getElementById('editTerrain').value
     };
 
@@ -1331,7 +1663,7 @@ function handleFormSubmit(e) {
         sinr: parseFloat(document.getElementById('inputSINR').value),
         download: parseFloat(document.getElementById('inputDownload').value),
         upload: parseFloat(document.getElementById('inputUpload').value),
-        latency: parseInt(document.getElementById('inputLatency').value),
+        latency: document.getElementById('inputLatency').value ? parseInt(document.getElementById('inputLatency').value) : null,
         terrain: document.getElementById('inputTerrain') ? document.getElementById('inputTerrain').value : "Input lapangan baru di pesisir Mandeh / Sei Nyalo"
     };
 
@@ -1414,7 +1746,7 @@ function updateEarthDetails() {
         <div class="grid grid-cols-3 gap-2 text-xs font-mono">
             <div class="bg-white p-2 rounded-xl border border-slate-200"><span class="text-slate-400 block text-[10px]">RSRP Sinyal</span><strong style="color:${cat.color}">${item.rsrp} dBm</strong></div>
             <div class="bg-white p-2 rounded-xl border border-slate-200"><span class="text-slate-400 block text-[10px]">Kecepatan DL</span><strong class="text-emerald-600">${item.download} Mbps</strong></div>
-            <div class="bg-white p-2 rounded-xl border border-slate-200"><span class="text-slate-400 block text-[10px]">Latensi Ping</span><strong class="text-amber-600">${item.latency} ms</strong></div>
+            <div class="bg-white p-2 rounded-xl border border-slate-200"><span class="text-slate-400 block text-[10px]">Latensi Ping</span><strong class="text-amber-600">${formatLatency(item.latency)}</strong></div>
         </div>
 
         <div class="p-2.5 bg-slate-100 rounded-xl border border-slate-200 text-slate-700 text-xs">
@@ -1478,7 +1810,7 @@ function exportKMLGoogleEarth() {
         <p><strong>Garis Bujur:</strong> ${d.lng.toFixed(6)}</p>
         <p><strong>RSRP Daya:</strong> ${d.rsrp} dBm</p>
         <p><strong>Download:</strong> ${d.download} Mbps | <strong>Upload:</strong> ${d.upload} Mbps</p>
-        <p><strong>Latency Ping:</strong> ${d.latency} ms</p>
+        <p><strong>Latency Ping:</strong> ${formatLatency(d.latency)}</p>
         <p><strong>Kondisi Medan:</strong> ${d.terrain || '-'}</p>
       ]]></description>
       <Point><coordinates>${d.lng},${d.lat},0</coordinates></Point>
@@ -1652,12 +1984,14 @@ function switchTab(tabId) {
     tabBtns.forEach(btn => {
         btn.classList.remove('active-tab', 'bg-teal-600', 'text-white', 'border-teal-600', 'shadow-sm');
         btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+        btn.removeAttribute('aria-current');
     });
 
     const activeBtn = document.getElementById('nav-' + tabId);
     if (activeBtn) {
         activeBtn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
         activeBtn.classList.add('active-tab', 'bg-teal-600', 'text-white', 'border-teal-600', 'shadow-sm');
+        activeBtn.setAttribute('aria-current', 'page');
     }
 
     if (history.replaceState) history.replaceState(null, null, '#' + tabId);
@@ -1674,6 +2008,10 @@ function switchTab(tabId) {
         if (typeof updateHubEarthDetails === 'function') updateHubEarthDetails();
     } else if (tabId === 'recommender') {
         renderRecommendations();
+    }
+
+    if (typeof refreshAnimationsForTab === 'function') {
+        setTimeout(() => refreshAnimationsForTab(tabId), 60);
     }
 }
 
@@ -1708,6 +2046,7 @@ function initLeafletMap() {
     mapMarkersGroup = L.layerGroup().addTo(leafletMap);
 
     if (typeof renderBtsTowers === 'function') renderBtsTowers();
+    if (typeof renderDriveTestRoute === 'function') renderDriveTestRoute();
     setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 300);
 }
 
@@ -1752,7 +2091,7 @@ function renderRecommendations() {
     const data = activeDataset;
 
     // QRIS: Upload >= 5 Mbps AND Latency <= 50ms
-    const qrisSpots = data.filter(d => (d.upload || 0) >= 5 && (d.latency || 999) <= 50).sort((a, b) => b.upload - a.upload);
+    const qrisSpots = data.filter(d => (d.rsrp || -140) >= -90 && (d.sinr || 0) >= 10 && (d.latency === null || d.latency === undefined || d.latency <= 50)).sort((a, b) => b.rsrp - a.rsrp);
     const qrisContainer = document.getElementById('qrisRecommendations');
     if (qrisContainer) {
         if (qrisSpots.length === 0) {
@@ -1764,7 +2103,7 @@ function renderRecommendations() {
                     <span class="text-lg shrink-0">${rankBadge}</span>
                     <div class="flex-grow min-w-0">
                         <p class="text-xs font-bold text-slate-900 truncate">${d.location}</p>
-                        <p class="text-[10px] text-emerald-700 font-semibold">${d.operator} · Upload ${d.upload} Mbps · Latency ${d.latency}ms</p>
+                        <p class="text-[10px] text-emerald-700 font-semibold">${d.operator} · Upload ${d.upload} Mbps · Latency ${formatLatency(d.latency)}</p>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">QRIS ✓</span>
                 </div>`;
@@ -1805,7 +2144,7 @@ function renderRecommendations() {
                     <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5 shrink-0"></i>
                     <div class="flex-grow">
                         <p class="text-xs font-bold text-rose-900">${d.location}</p>
-                        <p class="text-[10px] text-slate-600 mt-0.5">${d.operator} · RSRP <strong class="text-rose-600">${d.rsrp} dBm</strong> · Download ${d.download} Mbps · Latency ${d.latency}ms</p>
+                        <p class="text-[10px] text-slate-600 mt-0.5">${d.operator} · RSRP <strong class="text-rose-600">${d.rsrp} dBm</strong> · Download ${d.download} Mbps · Latency ${formatLatency(d.latency)}</p>
                         <p class="text-[10px] text-rose-700 mt-1 font-medium">⚠ Sinyal kritis — tidak layak QRIS/streaming. Perlu repeater atau BTS baru.</p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -1878,7 +2217,354 @@ function downloadQRCode() {
 }
 
 // ============================================================
-// SURAT REKOMENDASI RESMI AUTO-GENERATE
+// SURAT REKOMENDASI RESMI AUTO-GENERATE & CUSTOM TEMPLATE MANDEH
+const CUSTOM_LETTER_STORAGE_KEY = 'mandeh_custom_letter_template_v1';
+const CUSTOM_KOP_STORAGE_KEY = 'mandeh_custom_letter_kop_v1';
+const LETTER_TEMPLATES_STORAGE_KEY = 'mandeh_letter_templates_v2';
+const LETTER_ACTIVE_TEMPLATE_KEY = 'mandeh_active_letter_template_v2';
+const LETTER_CUSTOM_VARIABLES_KEY = 'mandeh_letter_custom_variables_v1';
+const LETTER_VARIABLE_VALUES_KEY = 'mandeh_letter_variable_values_v1';
+
+const DEFAULT_LETTER_VARIABLES = [
+    ['NOMOR_SURAT', 'Nomor surat'], ['TANGGAL', 'Tanggal surat'], ['TUJUAN', 'Tujuan surat'],
+    ['PERIHAL', 'Perihal surat'], ['WALI_NAGARI', 'Nama wali nagari'], ['AVG_RSRP', 'Rata-rata RSRP'],
+    ['AVG_DL', 'Rata-rata download'], ['WEAK_COUNT', 'Jumlah titik lemah'], ['WEAK_PCT', 'Persentase titik lemah'],
+    ['TOTAL_SAMPEL', 'Total sampel'], ['DAFTAR_BLANKSPOT', 'Daftar blankspot']
+];
+
+function readLetterJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+}
+
+function getLetterTemplates() {
+    const templates = readLetterJson(LETTER_TEMPLATES_STORAGE_KEY, []);
+    if (Array.isArray(templates) && templates.length) return templates;
+    const legacy = readLetterJson(CUSTOM_LETTER_STORAGE_KEY, null);
+    return legacy && legacy.html ? [{ id: 'legacy', ...legacy }] : [];
+}
+
+function getCustomLetterVariables() {
+    const vars = readLetterJson(LETTER_CUSTOM_VARIABLES_KEY, []);
+    return Array.isArray(vars) ? vars : [];
+}
+
+function getLetterVariableDefinitions() {
+    return DEFAULT_LETTER_VARIABLES.map(([name, label]) => ({ name, label, builtin: true }))
+        .concat(getCustomLetterVariables().map(item => ({ ...item, builtin: false })));
+}
+
+function getLetterVariableValues() { return readLetterJson(LETTER_VARIABLE_VALUES_KEY, {}); }
+
+function persistLetterVariableValues() {
+    const values = getLetterVariableDefinitions().reduce((result, item) => {
+        const input = document.getElementById(`letterVarValue_${item.name}`);
+        if (input) result[item.name] = input.value;
+        return result;
+    }, getLetterVariableValues());
+    localStorage.setItem(LETTER_VARIABLE_VALUES_KEY, JSON.stringify(values));
+}
+
+function getSavedLetterTemplate() {
+    const templates = getLetterTemplates();
+    const activeId = localStorage.getItem(LETTER_ACTIVE_TEMPLATE_KEY);
+    return templates.find(item => item.id === activeId) || templates[0] || null;
+}
+
+function getSavedLetterKop() {
+    try {
+        return localStorage.getItem(CUSTOM_KOP_STORAGE_KEY) || null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function updateLetterTemplateUI() {
+    const tpl = getSavedLetterTemplate();
+    const kop = getSavedLetterKop();
+    const statusEl = document.getElementById('letterTemplateStatus');
+    const resetBtn = document.getElementById('btnResetLetterTemplate');
+    const select = document.getElementById('letterSavedTemplateSelect');
+    const nameInput = document.getElementById('letterTemplateName');
+
+    if (select) {
+        const activeId = tpl && tpl.id;
+        select.innerHTML = '<option value="">Pilih template tersimpan</option>' + getLetterTemplates()
+            .map(item => `<option value="${item.id}">${item.name || 'Template tanpa nama'}</option>`).join('');
+        if (activeId) select.value = activeId;
+    }
+    if (nameInput && tpl && !nameInput.value) nameInput.value = tpl.name || '';
+
+    if (statusEl) {
+        if (tpl && tpl.name) {
+            statusEl.textContent = tpl.name;
+            statusEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold bg-teal-600 text-white truncate max-w-[140px]';
+        } else if (kop) {
+            statusEl.textContent = 'Kop Surat Kustom';
+            statusEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold bg-ocean-600 text-white truncate max-w-[140px]';
+        } else {
+            statusEl.textContent = 'Template Bawaan';
+            statusEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white text-slate-600 border border-slate-200 truncate max-w-[140px]';
+        }
+    }
+    if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !tpl && !kop);
+    }
+}
+
+function saveLetterTemplateRecord(record) {
+    const templates = getLetterTemplates().filter(item => item.id !== record.id);
+    templates.unshift(record);
+    localStorage.setItem(LETTER_TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
+    localStorage.setItem(LETTER_ACTIVE_TEMPLATE_KEY, record.id);
+    localStorage.setItem(CUSTOM_LETTER_STORAGE_KEY, JSON.stringify(record));
+    updateLetterTemplateUI();
+}
+
+function saveCurrentLetterTemplate() {
+    const current = getSavedLetterTemplate();
+    if (!current || !current.html) {
+        if (typeof showToast === 'function') showToast('Upload atau pilih template terlebih dahulu.');
+        return;
+    }
+    const input = document.getElementById('letterTemplateName');
+    const name = (input && input.value.trim()) || current.name || 'Template Surat';
+    saveLetterTemplateRecord({ ...current, id: current.id || `tpl_${Date.now()}`, name, updatedAt: new Date().toISOString() });
+    if (typeof showToast === 'function') showToast(`Template "${name}" berhasil disimpan.`);
+}
+
+function selectSavedLetterTemplate(id) {
+    if (!id) return;
+    localStorage.setItem(LETTER_ACTIVE_TEMPLATE_KEY, id);
+    const selected = getLetterTemplates().find(item => item.id === id);
+    const nameInput = document.getElementById('letterTemplateName');
+    if (selected && nameInput) nameInput.value = selected.name || '';
+    updateLetterTemplateUI();
+    generateLetter();
+}
+
+function deleteActiveLetterTemplate() {
+    const current = getSavedLetterTemplate();
+    if (!current) return;
+    const remaining = getLetterTemplates().filter(item => item.id !== current.id);
+    localStorage.setItem(LETTER_TEMPLATES_STORAGE_KEY, JSON.stringify(remaining));
+    localStorage.setItem(LETTER_ACTIVE_TEMPLATE_KEY, remaining[0]?.id || '');
+    if (remaining[0]) localStorage.setItem(CUSTOM_LETTER_STORAGE_KEY, JSON.stringify(remaining[0]));
+    else localStorage.removeItem(CUSTOM_LETTER_STORAGE_KEY);
+    if (current.id === 'legacy' || !remaining.length) localStorage.removeItem(CUSTOM_LETTER_STORAGE_KEY);
+    const nameInput = document.getElementById('letterTemplateName');
+    if (nameInput) nameInput.value = '';
+    updateLetterTemplateUI();
+    generateLetter();
+    if (typeof showToast === 'function') showToast('Template aktif berhasil dihapus.');
+}
+
+function renderLetterCustomVariables() {
+    const container = document.getElementById('customLetterVariables');
+    const chipContainer = document.getElementById('letterVariableChips');
+    if (!container) return;
+    const custom = getCustomLetterVariables();
+    const values = getLetterVariableValues();
+    container.innerHTML = custom.length ? custom.map(item => `
+        <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-1.5 items-center">
+            <span class="font-mono text-[10px] text-teal-800 bg-white border border-teal-200 rounded-lg px-2 py-2 truncate" title="{{${item.name}}}">{{${item.name}}}</span>
+            <input id="letterVarValue_${item.name}" value="${String(values[item.name] || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" oninput="persistLetterVariableValues()" aria-label="Nilai ${item.label}" placeholder="Isi ${item.label}" class="min-w-0 py-2 px-2 bg-white border border-teal-200 rounded-lg text-[11px] text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            <button type="button" onclick="removeCustomLetterVariable('${item.name}')" class="w-8 h-8 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus ${item.label}" aria-label="Hapus ${item.label}"><i class="fa-solid fa-xmark"></i></button>
+        </div>`).join('') : '<p class="text-[10px] text-slate-500 italic">Belum ada variabel custom.</p>';
+    if (chipContainer) {
+        chipContainer.querySelectorAll('.custom-letter-var-chip').forEach(chip => chip.remove());
+        const customChips = custom.map(item => `<button type="button" onclick="copyLetterVar('{{${item.name}}}')" class="custom-letter-var-chip cursor-pointer px-1.5 py-0.5 bg-white hover:bg-teal-100 border border-teal-200 rounded font-mono text-[10px] text-slate-700">{{${item.name}}}</button>`).join('');
+        chipContainer.insertAdjacentHTML('beforeend', customChips);
+    }
+}
+
+function addCustomLetterVariable() {
+    const label = window.prompt('Nama variabel custom (contoh: Nama Ketua):');
+    if (!label) return;
+    const name = label.trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    if (!name || DEFAULT_LETTER_VARIABLES.some(([key]) => key === name) || getCustomLetterVariables().some(item => item.name === name)) {
+        if (typeof showToast === 'function') showToast('Nama variabel sudah dipakai atau tidak valid.');
+        return;
+    }
+    const vars = getCustomLetterVariables();
+    vars.push({ name, label: label.trim() });
+    localStorage.setItem(LETTER_CUSTOM_VARIABLES_KEY, JSON.stringify(vars));
+    renderLetterCustomVariables();
+    if (typeof showToast === 'function') showToast(`Variabel {{${name}}} ditambahkan.`);
+}
+
+function removeCustomLetterVariable(name) {
+    localStorage.setItem(LETTER_CUSTOM_VARIABLES_KEY, JSON.stringify(getCustomLetterVariables().filter(item => item.name !== name)));
+    const values = getLetterVariableValues();
+    delete values[name];
+    localStorage.setItem(LETTER_VARIABLE_VALUES_KEY, JSON.stringify(values));
+    renderLetterCustomVariables();
+}
+
+function handleLetterTemplateUpload(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+
+    const ext = file.name.split('.').pop().toLowerCase();
+    const saveAndRender = (htmlContent) => {
+        try {
+            saveLetterTemplateRecord({
+                id: `tpl_${Date.now()}`,
+                name: file.name,
+                html: htmlContent,
+                uploadedAt: new Date().toISOString()
+            });
+        } catch (e) {
+            console.warn('Gagal menyimpan template ke localStorage:', e);
+        }
+        updateLetterTemplateUI();
+        generateLetter();
+        if (typeof showToast === 'function') showToast(`Template "${file.name}" berhasil dimuat!`);
+    };
+
+    if (ext === 'docx') {
+        if (typeof mammoth === 'undefined') {
+            if (typeof showToast === 'function') showToast('Library pembaca .docx belum siap. Gunakan file .html atau .txt.');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            mammoth.convertToHtml({ arrayBuffer: e.target.result })
+                .then(result => {
+                    const html = result.value && result.value.trim() ? result.value : '<p>(Dokumen Word kosong)</p>';
+                    saveAndRender(html);
+                })
+                .catch(err => {
+                    console.error('Mammoth error:', err);
+                    if (typeof showToast === 'function') showToast('Gagal membaca file .docx. Pastikan format Word valid.');
+                });
+        };
+        reader.readAsArrayBuffer(file);
+    } else if (ext === 'html' || ext === 'htm') {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            let raw = e.target.result || '';
+            const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+            if (bodyMatch && bodyMatch[1]) raw = bodyMatch[1];
+            saveAndRender(raw);
+        };
+        reader.readAsText(file, 'UTF-8');
+    } else {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const text = (e.target.result || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const html = text.split(/\r?\n\r?\n/).map(p => `<p style="margin-bottom: 10px;">${p.replace(/\r?\n/g, '<br>')}</p>`).join('');
+            saveAndRender(html);
+        };
+        reader.readAsText(file, 'UTF-8');
+    }
+
+    event.target.value = '';
+}
+
+function handleLetterKopUpload(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            localStorage.setItem(CUSTOM_KOP_STORAGE_KEY, e.target.result);
+        } catch (err) {
+            console.warn('Gagal menyimpan Kop Surat:', err);
+        }
+        updateLetterTemplateUI();
+        generateLetter();
+        if (typeof showToast === 'function') showToast(`Kop surat "${file.name}" berhasil diterapkan!`);
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+}
+
+function resetLetterTemplate() {
+    localStorage.removeItem(CUSTOM_LETTER_STORAGE_KEY);
+    localStorage.removeItem(LETTER_TEMPLATES_STORAGE_KEY);
+    localStorage.removeItem(LETTER_ACTIVE_TEMPLATE_KEY);
+    localStorage.removeItem(CUSTOM_KOP_STORAGE_KEY);
+    updateLetterTemplateUI();
+    generateLetter();
+    if (typeof showToast === 'function') showToast('Template surat dikembalikan ke format bawaan.');
+}
+
+function copyLetterVar(token) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(token).then(() => {
+            if (typeof showToast === 'function') showToast(`Variabel ${token} disalin ke clipboard!`);
+        });
+    } else if (typeof showToast === 'function') {
+        showToast(`Gunakan variabel: ${token}`);
+    }
+}
+
+function downloadSampleLetterTemplate() {
+    const sample = `PEMERINTAH NAGARI MANDEH
+KECAMATAN KOTO XI TARUSAN, KABUPATEN PESISIR SELATAN
+====================================================
+
+Nomor    : {{NOMOR_SURAT}}
+Lampiran : 1 (satu) berkas Data Pengukuran Sinyal
+Perihal  : {{PERIHAL}}
+
+Kepada Yth.
+{{TUJUAN}}
+di Tempat
+
+Dengan hormat,
+
+Berdasarkan hasil pemantauan jaringan seluler di kawasan Kepulauan Mandeh pada tanggal {{TANGGAL}} (total {{TOTAL_SAMPEL}} sampel pengukuran), diperoleh rata-rata kekuatan sinyal RSRP {{AVG_RSRP}} dBm dengan kecepatan unduh rata-rata {{AVG_DL}} Mbps.
+
+Sebanyak {{WEAK_COUNT}} titik ({{WEAK_PCT}}%) tergolong sinyal lemah/blankspot, antara lain:
+{{DAFTAR_BLANKSPOT}}
+
+Demikian surat permohonan ini kami sampaikan untuk ditindaklanjuti.
+
+Mandeh, {{TANGGAL}}
+Wali Nagari,
+
+{{WALI_NAGARI}}
+`;
+    const blob = new Blob([sample], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Contoh_Template_Surat_Mandeh.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (typeof showToast === 'function') showToast('Contoh template surat (.txt) berhasil diunduh!');
+}
+
+function toggleLetterEditable() {
+    const el = document.getElementById('printableOfficialLetter');
+    const btnText = document.getElementById('textToggleLetterEdit');
+    if (!el) {
+        generateLetter();
+    }
+    const target = document.getElementById('printableOfficialLetter');
+    if (!target) return;
+    const isEditing = target.getAttribute('contenteditable') === 'true';
+    if (isEditing) {
+        target.removeAttribute('contenteditable');
+        target.style.outline = 'none';
+        if (btnText) btnText.textContent = 'Edit Langsung';
+        if (typeof showToast === 'function') showToast('Mode edit selesai. Siap diunduh ke Word/PDF.');
+    } else {
+        target.setAttribute('contenteditable', 'true');
+        target.style.outline = '2px dashed #0d9488';
+        target.focus();
+        if (btnText) btnText.textContent = 'Selesai Edit';
+        if (typeof showToast === 'function') showToast('Mode edit aktif — klik teks pada surat untuk mengubahnya langsung.');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateLetterTemplateUI();
+    renderLetterCustomVariables();
+});
 // ============================================================
 function generateLetter() {
     const waliName = (document.getElementById('letterHeadName') || {}).value || 'Wali Nagari';
@@ -1900,6 +2586,78 @@ function generateLetter() {
     const avgDl = data.length > 0 ? (data.reduce((s, d) => s + (d.download || 0), 0) / data.length).toFixed(1) : '-';
     const weakPct = data.length > 0 ? ((weak.length / data.length) * 100).toFixed(1) : '0.0';
     const weakLocList = [...new Set(weak.map(d => d.location))].slice(0, 5);
+    const blankspotHtmlList = weakLocList.length > 0
+        ? weakLocList.map((loc, i) => `${i + 1}. ${loc}`).join('<br>') + (weak.length > 5 ? `<br>... dan ${weak.length - 5} lokasi lainnya.` : '')
+        : 'Tidak ada titik blankspot kritis pada filter aktif.';
+
+    const savedTpl = getSavedLetterTemplate();
+    const savedKop = getSavedLetterKop();
+
+    if (savedTpl && savedTpl.html) {
+        let subjectTextTpl = subject === 'blankspot'
+            ? 'Permohonan Penanganan Wilayah Blank Spot Jaringan Seluler di Kawasan Wisata Mandeh dan Nagari Sei Nyalo Mudiak Aia'
+            : (subjectFull + ' di Kawasan Wisata Mandeh dan Nagari Sei Nyalo Mudiak Aia');
+        const hasPlaceholders = /\{\{[A-Z0-9_]+\}\}/i.test(savedTpl.html);
+        const vars = {
+            NOMOR_SURAT: letterNo,
+            TANGGAL: dateStr,
+            TUJUAN: targetFull,
+            PERIHAL: subjectTextTpl,
+            WALI_NAGARI: waliName,
+            AVG_RSRP: `${avgRsrp}`,
+            AVG_DL: `${avgDl}`,
+            WEAK_COUNT: `${weak.length}`,
+            WEAK_PCT: `${weakPct}`,
+            TOTAL_SAMPEL: `${data.length}`,
+            DAFTAR_BLANKSPOT: blankspotHtmlList,
+            ...getLetterVariableValues()
+        };
+
+        let renderedBody = savedTpl.html;
+        Object.keys(vars).forEach(key => {
+            const re = new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, 'gi');
+            renderedBody = renderedBody.replace(re, vars[key]);
+        });
+
+        const kopBlock = savedKop
+            ? `<div style="text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000000; padding-bottom: 10px;"><img src="${savedKop}" alt="Kop Surat Mandeh" style="max-width: 100%; max-height: 140px; margin: 0 auto; display: block;"></div>`
+            : '';
+
+        const dataAppendix = !hasPlaceholders ? `
+            <div style="margin-top: 22px; padding-top: 14px; border-top: 1.5px dashed #94a3b8; font-size: 9.5pt;">
+                <div style="font-weight: bold; margin-bottom: 6px; text-transform: uppercase;">Lampiran Otomatis: Ringkasan Data Teknis Sinyal Kepulauan Mandeh (${dateStr})</div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 8px;">
+                    <tr>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Total Sampel</strong></td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${data.length} titik</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Rata-rata RSRP</strong></td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${avgRsrp} dBm</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Rata-rata Download</strong></td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${avgDl} Mbps</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Titik Lemah / Blankspot</strong></td>
+                        <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${weak.length} titik (${weakPct}%)</td>
+                    </tr>
+                </table>
+                <div><strong>Lokasi Prioritas Blankspot:</strong><br>${blankspotHtmlList}</div>
+            </div>` : '';
+
+        const customLetterHtml = `
+            <div id="printableOfficialLetter" style="font-family: 'Times New Roman', Times, serif; color: #000000; background: #ffffff; padding: 32px 36px; max-width: 680px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-radius: 8px; line-height: 1.5; font-size: 11pt;">
+                ${kopBlock}
+                <div class="mandeh-custom-template-body">${renderedBody}</div>
+                ${dataAppendix}
+            </div>`;
+
+        const preview = document.getElementById('letterPreview');
+        if (preview) {
+            preview.innerHTML = customLetterHtml;
+            preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        if (typeof showToast === 'function') showToast(`Surat berhasil di-generate menggunakan template "${savedTpl.name}"!`);
+        return;
+    }
 
     let subjectText = '';
     let bodyText = '';
@@ -1931,12 +2689,12 @@ Data pengukuran menunjukkan rata-rata kualitas sinyal RSRP <strong>${avgRsrp} dB
     const letterHtml = `
         <div id="printableOfficialLetter" style="font-family: 'Times New Roman', Times, serif; color: #000000; background: #ffffff; padding: 32px 36px; max-width: 680px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-radius: 8px; line-height: 1.5; font-size: 11pt;">
             <!-- Kop Surat -->
-            <div style="text-align: center; border-bottom: 3px double #000000; padding-bottom: 12px; margin-bottom: 16px;">
+            ${savedKop ? `<div style="text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000000; padding-bottom: 10px;"><img src="${savedKop}" alt="Kop Surat Mandeh" style="max-width: 100%; max-height: 140px; margin: 0 auto; display: block;"></div>` : `<div style="text-align: center; border-bottom: 3px double #000000; padding-bottom: 12px; margin-bottom: 16px;">
                 <div style="font-size: 14pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">PEMERINTAH NAGARI SEI NYALO MUDIAK AIA</div>
                 <div style="font-size: 11pt; font-weight: bold;">Kecamatan Koto XI Tarusan, Kabupaten Pesisir Selatan</div>
                 <div style="font-size: 11pt;">Provinsi Sumatera Barat</div>
                 <div style="font-size: 8.5pt; color: #555555; margin-top: 2px;">Jl. Mandeh No. 1, Kec. Koto XI Tarusan, Kab. Pesisir Selatan 25664</div>
-            </div>
+            </div>`}
 
             <!-- Nomor Surat & Informasi Header -->
             <table style="width: 100%; font-size: 10.5pt; margin-bottom: 14px; border-collapse: collapse;">
@@ -2390,3 +3148,210 @@ function downloadReportPDF() {
         window.print();
     }
 }
+
+// ============================================================
+// VISUALISASI LINTASAN DRIVE TEST TELKOMSEL 17.60 KM (G-NETTRACK PRO)
+// ============================================================
+let driveTestRouteGroup = null;
+
+function getRouteSegmentColor(rsrp, tech) {
+    if (tech !== '4G' && tech !== '2G') return '#0f172a'; // Hitam: Tanpa layanan / Blankspot
+    if (rsrp >= -80) return '#15803d';  // Hijau tua: Sangat Baik
+    if (rsrp > -90) return '#22c55e';   // Hijau: Baik
+    if (rsrp > -100) return '#f59e0b';  // Kuning/Jingga: Cukup
+    if (rsrp > -110) return '#ef4444';  // Merah: Buruk
+    return '#991b1b';                   // Merah tua: Sangat Buruk
+}
+
+function renderDriveTestRoute() {
+    if (typeof leafletMap === 'undefined' || !leafletMap || typeof DRIVE_TEST_ROUTE === 'undefined') return;
+    if (driveTestRouteGroup) {
+        leafletMap.removeLayer(driveTestRouteGroup);
+    }
+    driveTestRouteGroup = L.layerGroup().addTo(leafletMap);
+
+    for (let i = 0; i < DRIVE_TEST_ROUTE.length - 1; i++) {
+        const p1 = DRIVE_TEST_ROUTE[i];
+        const p2 = DRIVE_TEST_ROUTE[i + 1];
+        const color = getRouteSegmentColor(p2[2], p2[3]);
+
+        const seg = L.polyline([[p1[0], p1[1]], [p2[0], p2[1]]], {
+            color: color,
+            weight: 5,
+            opacity: 0.85,
+            lineCap: 'round'
+        });
+
+        const statusText = (p2[3] !== '4G' && p2[3] !== '2G') ? 'TANPA LAYANAN (Blankspot)' : `${p2[3]} | RSRP ${p2[2]} dBm`;
+        seg.bindTooltip(`<strong>Drive Test Telkomsel</strong><br>${statusText}`, { sticky: true });
+        driveTestRouteGroup.addLayer(seg);
+    }
+}
+
+// ============================================================
+// LENIS SMOOTH SCROLL, GSAP + SCROLLTRIGGER (WORD REVEAL), & MOTION CARDS
+// ============================================================
+window.lenisInstance = null;
+
+function initLenisSmoothScroll() {
+    if (typeof Lenis === 'undefined') return;
+    if (window.lenisInstance) return;
+
+    // Prevent Lenis from hijacking inner scrollable containers
+    ['letterPreview', 'qrisRecommendations', 'streamingRecommendations', 'filterPanel', 'mainMenuDropdown'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('data-lenis-prevent', '');
+    });
+
+    window.lenisInstance = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95
+    });
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        window.lenisInstance.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            if (window.lenisInstance) window.lenisInstance.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+    } else {
+        function raf(time) {
+            if (window.lenisInstance) window.lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+    }
+}
+
+function splitHeadingIntoWords(el) {
+    if (!el || el.dataset.wordsSplit === 'true') return;
+    el.dataset.wordsSplit = 'true';
+
+    const childNodes = Array.from(el.childNodes);
+    const fragment = document.createDocumentFragment();
+
+    childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const parts = node.textContent.split(/(\s+)/);
+            parts.forEach(part => {
+                if (part.trim().length > 0) {
+                    const wrap = document.createElement('span');
+                    wrap.className = 'gsap-word-wrap';
+                    const inner = document.createElement('span');
+                    inner.className = 'gsap-word';
+                    inner.textContent = part;
+                    wrap.appendChild(inner);
+                    fragment.appendChild(wrap);
+                } else if (part.length > 0) {
+                    fragment.appendChild(document.createTextNode(part));
+                }
+            });
+        } else {
+            fragment.appendChild(node.cloneNode(true));
+        }
+    });
+
+    el.innerHTML = '';
+    el.appendChild(fragment);
+}
+
+function animateHeadingsInContainer(container) {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || !container) return;
+
+    const headings = container.querySelectorAll('h1, h2, h3, h4');
+    headings.forEach(h => {
+        // Skip hidden headings or inside map popups
+        if (h.closest('.hidden') || h.closest('#map')) return;
+        splitHeadingIntoWords(h);
+
+        if (h.dataset.gsapAnimated === 'true') return;
+        const words = h.querySelectorAll('.gsap-word');
+        if (words.length === 0) return;
+
+        h.dataset.gsapAnimated = 'true';
+        gsap.fromTo(words,
+            { yPercent: 115, opacity: 0 },
+            {
+                yPercent: 0,
+                opacity: 1,
+                duration: 0.65,
+                stagger: 0.04,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: h,
+                    start: 'top 92%',
+                    once: true
+                }
+            }
+        );
+    });
+}
+
+function attachMotionToCards(container) {
+    if (typeof Motion === 'undefined' || !container) return;
+
+    const cards = container.querySelectorAll('.bg-white.rounded-3xl, .bg-white.rounded-2xl, .bg-gradient-to-r.rounded-3xl, #btsTowersSummaryList > div');
+    cards.forEach((card, idx) => {
+        // Skip map container itself & floating legend to avoid interfering with Leaflet/fullscreen
+        if (card.id === 'mapCardContainer' || card.id === 'mapSignalLegend' || card.closest('#map')) return;
+
+        card.classList.add('motion-card-animated');
+
+        // Entrance animation via Motion.inView
+        if (card.dataset.motionEntrance !== 'true') {
+            card.dataset.motionEntrance = 'true';
+            Motion.inView(card, () => {
+                Motion.animate(
+                    card,
+                    { opacity: [0, 1], y: [22, 0], scale: [0.98, 1] },
+                    {
+                        duration: 0.5,
+                        delay: Math.min((idx % 6) * 0.05, 0.25),
+                        easing: [0.22, 1, 0.36, 1]
+                    }
+                );
+            }, { amount: 0.05 });
+        }
+
+        // Hover animation via Motion.animate on interactive / metric cards
+        const isHoverable = card.classList.contains('rounded-2xl') || card.classList.contains('cursor-pointer') || card.closest('#btsTowersSummaryList');
+        if (isHoverable && card.dataset.motionHover !== 'true') {
+            card.dataset.motionHover = 'true';
+            card.addEventListener('mouseenter', () => {
+                Motion.animate(card, { y: -4, scale: 1.015 }, { duration: 0.2, easing: 'ease-out' });
+            });
+            card.addEventListener('mouseleave', () => {
+                Motion.animate(card, { y: 0, scale: 1 }, { duration: 0.22, easing: 'ease-out' });
+            });
+        }
+    });
+}
+
+function refreshAnimationsForTab(tabId) {
+    const activePane = document.getElementById('tab-' + tabId);
+    if (!activePane) return;
+    animateHeadingsInContainer(activePane);
+    attachMotionToCards(activePane);
+    if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+    }
+    if (window.lenisInstance) {
+        window.lenisInstance.resize();
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+    initLenisSmoothScroll();
+
+    const header = document.querySelector('header');
+    if (header) animateHeadingsInContainer(header);
+
+    const activeTab = window.currentActiveTab || 'map';
+    setTimeout(() => refreshAnimationsForTab(activeTab), 180);
+});
